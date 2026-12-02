@@ -3817,6 +3817,11 @@ async function carregarDadosPlanilha() {
 
         PRODUCTS_DATA.categories = categoriasStr.map(cat => {
             const produtosDaCategoria = produtosStr.filter(p => p.categoria === cat.nome);
+            
+            // 👇 LINHA ADICIONADA: ORDENA OS PRODUTOS ALFABETICAMENTE PELO NOME 👇
+            produtosDaCategoria.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+            // 👆 FIM DA LINHA ADICIONADA 👆
+
             return {
                 id: parseInt(cat.id) || 0,
                 name: cat.nome || 'Categoria',
