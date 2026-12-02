@@ -3957,9 +3957,8 @@ function abrirCategoria(id) {
     atualizarFooterVisibilidade();
     renderizarProdutos();
     
-    // 👇 A MÁGICA ACONTECE AQUI: Link bonito na frente, ID escondido no final
-    const nomeAmigavel = cat.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
-    history.pushState({ categoria: id }, '', '/' + nomeAmigavel + '?id=' + id);
+    // 👇 ALTERAÇÃO: Link usando Hash (#) para funcionar no GitHub Pages
+    history.pushState({ categoria: id }, '', '/#/categoria/' + id);
     
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -4106,7 +4105,9 @@ function atualizarPrecoProduto(productId) {
 
 function compartilharProduto(event, productId) {
     event.stopPropagation(); // Impede de abrir o modal do produto
-    const url = window.location.origin + window.location.pathname + '?produto=' + productId;
+    
+    // 👇 ALTERAÇÃO: Link usando Hash (#)
+    const url = window.location.origin + '/#/produto/' + productId;
     
     if (navigator.share) {
         navigator.share({
@@ -4131,8 +4132,8 @@ function abrirModalProduto(id) {
     const product = encontrarProduto(id);
     if (!product) return;
     
-    const novaUrl = window.location.origin + window.location.pathname + '?produto=' + id;
-    history.pushState({ modalProduto: id }, '', novaUrl);
+    // 👇 ALTERAÇÃO: Link usando Hash (#) para funcionar no GitHub Pages
+    history.pushState({ modalProduto: id }, '', '/#/produto/' + id);
     
     const isRevendedor = usuarioLogado && usuarioLogado.isRevendedor;
     modalProductId = id;
@@ -4196,7 +4197,6 @@ function abrirModalProduto(id) {
             '<span class="value">Peso: ' + (q.weight || 'N/A') + ' | Dimensões: ' + (q.dimensions || 'N/A') + '</span>' +
             '</div>';
     });
-    // ESTOQUE REMOVIDO DAQUI
     specsDiv.innerHTML = specsHTML;
     
     document.getElementById('productModal').style.display = 'block';
@@ -4594,13 +4594,11 @@ carregarDadosPlanilha();
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
     function checarParametrosURL() {
-        const urlParams = new URLSearchParams(window.location.search);
-        // Lê tanto ?cat=, ?id= ou ?produto=
-        const catId = urlParams.get('cat') || urlParams.get('id');
-        const prodId = urlParams.get('produto');
+        // 👇 ALTERAÇÃO: Lê o Hash da URL (#/categoria/6 ou #/produto/15)
+        const hash = window.location.hash;
 
-        // Se NÃO tem parâmetro nenhum na URL, ele deixa a memória agir normal
-        if (!catId && !prodId) {
+        // Se não tem hash, deixa a navegação normal
+        if (!hash || hash === '#' || hash === '#/') {
             if (typeof restaurarEstadoNavegacao === 'function') {
                 const restaurou = restaurarEstadoNavegacao();
                 if (!restaurou) showHome();
@@ -4608,25 +4606,31 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Se tem ID na URL, ele espera o Supabase carregar e FORÇA a abertura
+        // Extrai o tipo e o ID. Ex: "#/categoria/6" -> partes = ["categoria", "6"]
+        const partes = hash.replace('#/', '').split('/');
+        const tipo = partes[0]; 
+        const id = parseInt(partes[1]); 
+
+        if (!id) {
+            showHome();
+            return;
+        }
+
+        // Se tem ID na URL, espera o Supabase carregar e FORÇA a abertura
         const intervalo = setInterval(() => {
             if (typeof PRODUCTS_DATA !== 'undefined' && PRODUCTS_DATA.categories.length > 0) {
                 clearInterval(intervalo);
 
-                if (catId) {
-                    const cat = PRODUCTS_DATA.categories.find(c => String(c.id) === String(catId));
-                    if (cat) {
-                        abrirCategoria(cat.id);
-                    } else {
-                        showHome(); // Se o ID não existir, vai pra home
-                    }
-                } else if (prodId) {
-                    const prod = encontrarProduto(parseInt(prodId));
-                    if (prod) {
-                        abrirModalProduto(parseInt(prodId));
-                    } else {
-                        showHome();
-                    }
+                if (tipo === 'categoria') {
+                    const cat = PRODUCTS_DATA.categories.find(c => String(c.id) === String(id));
+                    if (cat) abrirCategoria(cat.id);
+                    else showHome();
+                } else if (tipo === 'produto') {
+                    const prod = encontrarProduto(id);
+                    if (prod) abrirModalProduto(id);
+                    else showHome();
+                } else {
+                    showHome();
                 }
             }
         }, 300);
@@ -6940,13 +6944,16 @@ window.addEventListener('popstate', function(event) {
 // ============================================================
 function compartilharCategoria() {
     if (!currentCategory) return;
-    const nomeAmigavel = currentCategory.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
     
-    // Link bonito para compartilhar
-    const url = window.location.origin + '/' + nomeAmigavel + '?id=' + currentCategory.id;
+    // 👇 ALTERAÇÃO: Link usando Hash (#)
+    const url = window.location.origin + '/#/categoria/' + currentCategory.id;
     
     if (navigator.share) {
-        navigator.share({ title: currentCategory.name, text: 'Confira os produtos de ' + currentCategory.name, url: url }).catch(console.error);
+        navigator.share({ 
+            title: currentCategory.name, 
+            text: 'Confira os produtos de ' + currentCategory.name, 
+            url: url 
+        }).catch(console.error);
     } else {
         navigator.clipboard.writeText(url).then(() => {
             mostrarNotificacao('✅ Link da categoria copiado!', 'success');
