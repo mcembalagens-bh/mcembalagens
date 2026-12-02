@@ -6115,14 +6115,27 @@ async function fazerCadastro() {
         return;
     }
 
-
-        // 👇 VALIDAÇÃO: O nome precisa ter pelo menos 2 palavras (Nome e Sobrenome)
-    const partesNome = nome.trim().split(/\s+/);
-    if (partesNome.length < 2 || partesNome.some(p => p.length < 2)) {
-        msgEl.className = 'login-message error';
-        msgEl.innerHTML = '⚠️ Por favor, digite seu <strong>Nome e Sobrenome</strong> (ex: João Silva).<br><span style="font-size:12px;color:#856404;">Os Correios exigem nome completo para entrega.</span>';
-        return;
+    // 👇 VALIDAÇÃO CORRIGIDA: Diferencia Pessoa Física de Jurídica e ignora conectivos de 1 letra
+    if (tipoPessoa === 'FISICA') {
+        // Para CPF, exige Nome e Sobrenome (mínimo 2 palavras válidas)
+        // O .filter remove palavras de 1 letra (como "E", "A", "O") antes de contar
+        const partesNome = nome.trim().split(/\s+/).filter(p => p.length > 1);
+        
+        if (partesNome.length < 2) {
+            msgEl.className = 'login-message error';
+            msgEl.innerHTML = '⚠️ Por favor, digite seu <strong>Nome e Sobrenome</strong> (ex: João Silva).<br><span style="font-size:12px;color:#856404;">Os Correios exigem nome completo para entrega.</span>';
+            return;
+        }
+    } else if (tipoPessoa === 'JURIDICA') {
+        // Para CNPJ, aceita a Razão Social como ela vier (mínimo de 3 caracteres)
+        if (nome.length < 3) {
+            msgEl.className = 'login-message error';
+            msgEl.textContent = '⚠️ Digite a Razão Social completa.';
+            return;
+        }
     }
+    // 👆 FIM DA CORREÇÃO 👆
+
     const docValidado = validarDocumento(docInput);
     if (!docValidado.valido) {
         msgEl.className = 'login-message error';
@@ -6130,7 +6143,7 @@ async function fazerCadastro() {
         return;
     }
 
-        // 👇 SE VEIO DO FLUXO DE REVENDA, VERIFICA SE JÁ EXISTE ANTES DE CRIAR
+    // 👇 SE VEIO DO FLUXO DE REVENDA, VERIFICA SE JÁ EXISTE ANTES DE CRIAR
     if (fluxoRevendaAtivo) {
         const { data: clienteExistente } = await supabaseClient.from('clientes').select('observacoes').eq('cpf', docValidado.documento).limit(1);
         if (clienteExistente && clienteExistente.length > 0) {
