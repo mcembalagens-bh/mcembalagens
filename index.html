@@ -4590,11 +4590,10 @@ function init() {
 carregarDadosPlanilha();
 
 // ============================================================
-// DEEP LINKING: ABRIR CATEGORIA OU PRODUTO DIRETO PELA URL
+// DEEP LINKING: ABRIR CATEGORIA OU PRODUTO DIRETO PELA URL (CORRIGIDO)
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
     function checarParametrosURL() {
-        // 👇 ALTERAÇÃO: Lê o Hash da URL (#/categoria/6 ou #/produto/15)
         const hash = window.location.hash;
 
         // Se não tem hash, deixa a navegação normal
@@ -4606,19 +4605,25 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Extrai o tipo e o ID. Ex: "#/categoria/6" -> partes = ["categoria", "6"]
         const partes = hash.replace('#/', '').split('/');
-        const tipo = partes[0]; 
-        const id = parseInt(partes[1]); 
+        const tipo = partes[0];
+        const id = parseInt(partes[1]);
 
         if (!id) {
             showHome();
             return;
         }
 
-        // Se tem ID na URL, espera o Supabase carregar e FORÇA a abertura
+        // 👇 CORREÇÃO: Tenta por até 10 segundos (20 tentativas de 500ms)
+        // até os dados do Supabase estarem carregados na memória.
+        let tentativas = 0;
+        const maxTentativas = 20;
+
         const intervalo = setInterval(() => {
-            if (typeof PRODUCTS_DATA !== 'undefined' && PRODUCTS_DATA.categories.length > 0) {
+            tentativas++;
+
+            // Verifica se a variável PRODUCTS_DATA já existe e tem categorias
+            if (typeof PRODUCTS_DATA !== 'undefined' && PRODUCTS_DATA.categories && PRODUCTS_DATA.categories.length > 0) {
                 clearInterval(intervalo);
 
                 if (tipo === 'categoria') {
@@ -4632,8 +4637,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     showHome();
                 }
+            } else if (tentativas >= maxTentativas) {
+                // Se após 10 segundos os dados não carregaram, para de tentar.
+                clearInterval(intervalo);
+                console.warn('⏱️ Tempo esgotado para carregar os dados da URL.');
+                showHome();
             }
-        }, 300);
+        }, 500); // Tenta a cada 500 milissegundos
     }
 
     checarParametrosURL();
