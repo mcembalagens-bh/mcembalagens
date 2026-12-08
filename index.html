@@ -3912,66 +3912,7 @@ async function calcularFreteCarrinho() {
     }
 }
 
-async function calcularFreteCarrinho() {
-    const cep = document.getElementById('cepCarrinho').value.trim();
-    const erroEl = document.getElementById('freteErroCarrinho');
-    const resultadoEl = document.getElementById('freteResultadoCarrinho');
-    const btn = document.getElementById('btnCalcularFreteCarrinho');
 
-    erroEl.classList.remove('show');
-    resultadoEl.style.display = 'none';
-    resultadoEl.innerHTML = '';
-
-    if (!cep || cep.length < 8) {
-        erroEl.textContent = '⚠️ Digite um CEP válido com 8 dígitos.';
-        erroEl.classList.add('show');
-        return;
-    }
-
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculando...';
-    btn.disabled = true;
-
-    try {
-        const prod = calcularPrazoProducao();
-        const temRestrito = carrinhoTemItemRestritoLocal();
-        const checkLocal = await verificarCepAreaPropria(cep);
-        const opcoesBrutas = await buscarOpcoesFreteAPI(cep);
-        let formatadas = formatarOpcoesFrete(opcoesBrutas, prod);
-
-        if (temRestrito) {
-            formatadas = formatadas.filter(o => o.codigo === 'RETIRADA' || o.isEntregaPropria);
-            if (!checkLocal.valido) {
-                erroEl.innerHTML = `🚫 <strong>Atenção — Área não atendida para envio:</strong><br>Seu carrinho possui itens da categoria <strong>Cestas, Bandejas e Baús</strong>, que <strong>NÃO são enviados fora da nossa área de entrega própria (BH e Região Metropolitana)</strong>.<br>Para este CEP (${cep}), apenas a opção de <strong>Retirada na Loja (BH)</strong> fica liberada — ou remova esses itens do carrinho para enviar pelos Correios/Transportadora.`;
-                erroEl.classList.add('show');
-            }
-        }
-
-        resultadoEl.style.display = 'block';
-        resultadoEl.innerHTML = formatadas.map(op => {
-            const infoPrazo = op.codigo === 'RETIRADA'
-                ? op.detalheRetirada
-                : (op.prazoProducao > 0
-                    ? `${op.prazoTotal} dias úteis (${op.prazoProducao}d produção + ${op.prazoEnvio}d envio)`
-                    : `${op.prazoTotal} dias úteis`);
-            return `<div class="opcao-frete">
-                <div>
-                    <div style="font-weight:700;font-size:13.5px;color:var(--primary-dark);">${op.nome}</div>
-                    <div style="font-size:11.5px;color:var(--text-muted);line-height:1.4;">${infoPrazo}</div>
-                </div>
-                <div style="font-weight:800;font-size:14px;white-space:nowrap;color:${op.valor === 0 ? 'var(--success)' : 'var(--primary)'};">
-                    ${op.valor === 0 ? 'Grátis' : 'R$ ' + op.valor.toFixed(2)}
-                </div>
-            </div>`;
-        }).join('');
-    } catch (error) {
-        erroEl.textContent = '⚠️ Não foi possível calcular o frete agora.';
-        erroEl.classList.add('show');
-        reportarErroSite('Cálculo de Frete no Carrinho', error.message || 'Erro ao consultar transportadoras.');
-    } finally {
-        btn.innerHTML = '<i class="fas fa-calculator"></i> Calcular';
-        btn.disabled = false;
-    }
-}
 
 // ============================================================
 // CHECKOUT COMPLETO
