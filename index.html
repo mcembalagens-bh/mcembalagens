@@ -2726,35 +2726,54 @@ function renderizarCatalogoOutrosFormatos() {
 // ============================================================
 // VERIFICAÇÃO REGIONAL (CESTAS, BANDEJAS E BAÚS)
 // ============================================================
+const cepPromessasCache = {};
 async function verificarCepAreaPropria(cep) {
     const cepLimpo = String(cep || '').replace(/\D/g, '');
     if (cepLimpo.length !== 8) return { valido: false, cidade: null };
 
-    // 1. Verifica via cache ou ViaCEP para ter o município exato de BH e região
-    if (!cepCidadeCache[cepLimpo]) {
-        try {
-            const res = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
-            const data = await res.json();
-            if (!data.erro && data.localidade) {
-                cepCidadeCache[cepLimpo] = { cidade: data.localidade, uf: data.uf };
+    if (cepCidadeCache[cepLimpo]) {
+        const infoCep = cepCidadeCache[cepLimpo];
+        if (infoCep.uf === 'MG') {
+            const cidNorm = normalizarTexto(infoCep.cidade);
+            for (const key in TABELA_FRETE_ENTREGA_PROPRIA) {
+                if (normalizarTexto(key) === cidNorm) return { valido: true, cidade: key };
             }
-        } catch (e) {}
-    }
-
-    const infoCep = cepCidadeCache[cepLimpo];
-    if (infoCep && infoCep.uf === 'MG') {
-        const cidNorm = normalizarTexto(infoCep.cidade);
-        for (const key in TABELA_FRETE_ENTREGA_PROPRIA) {
-            if (normalizarTexto(key) === cidNorm) {
-                return { valido: true, cidade: key };
-            }
+            return { valido: false, cidade: infoCep.cidade ? `${infoCep.cidade}/MG` : null };
         }
-        return { valido: false, cidade: `${infoCep.cidade}/${infoCep.uf}` };
+        return { valido: false, cidade: infoCep.cidade ? `${infoCep.cidade}/${infoCep.uf}` : null };
     }
 
-    // 2. Fallback por prefixo caso ViaCEP esteja indisponível
-    const cidPrefixo = obterCidadePorCep(cepLimpo);
-    return { valido: !!cidPrefixo, cidade: cidPrefixo };
+    if (!cepPromessasCache[cepLimpo]) {
+        cepPromessasCache[cepLimpo] = (async () => {
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 1200);
+                const res = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`, { signal: ctrl.signal });
+                clearTimeout(timer);
+                const data = await res.json();
+                if (!data.erro && data.localidade) {
+                    cepCidadeCache[cepLimpo] = { cidade: data.localidade, uf: data.uf };
+                }
+            } catch (e) {}
+
+            if (!cepCidadeCache[cepLimpo]) {
+                const cidPrefixo = obterCidadePorCep(cepLimpo);
+                cepCidadeCache[cepLimpo] = { cidade: cidPrefixo || '', uf: cidPrefixo ? 'MG' : '' };
+            }
+            delete cepPromessasCache[cepLimpo];
+        })();
+    }
+
+    await cepPromessasCache[cepLimpo];
+    const info = cepCidadeCache[cepLimpo];
+    if (info && info.uf === 'MG' && info.cidade) {
+        const cidNorm = normalizarTexto(info.cidade);
+        for (const key in TABELA_FRETE_ENTREGA_PROPRIA) {
+            if (normalizarTexto(key) === cidNorm) return { valido: true, cidade: key };
+        }
+        return { valido: false, cidade: `${info.cidade}/MG` };
+    }
+    return { valido: false, cidade: info && info.cidade ? `${info.cidade}/${info.uf}` : null };
 }
 
 async function verificarCepCategoriaRestrita() {
@@ -3745,12 +3764,57 @@ function formatarOpcoesFrete(opcoes, prodDias) {
     return out;
 }
 
+const freteApiCache = {};
+let ultimaSimulacaoSalvaChave = '';
+
+function registrarSimulacaoFreteSupabase(cep, opcoesFormatadas) {
+    try {
+        const peso = calcularPesoTotal();
+        const dims = calcularDimensoes();
+        const produtosTxt = carrinho.map(i => `${i.name} (${i.qty}x${i.step}un)`).join(' | ');
+        const chave = `${cep}|${peso.toFixed(2)}|${produtosTxt}`;
+        if (ultimaSimulacaoSalvaChave === chave) return;
+        ultimaSimulacaoSalvaChave = chave;
+
+        const registro = {
+            timestamp: new Date().toISOString(),
+            cep_destino: String(cep),
+            peso: String(peso.toFixed(2)),
+            altura: String(dims.altura),
+            largura: String(dims.largura),
+            comprimento: String(dims.comprimento),
+            produtos_carrinho: produtosTxt || 'Sem produtos'
+        };
+
+        (opcoesFormatadas || []).slice(0, 5).forEach((op, idx) => {
+            const n = idx + 1;
+            registro[`opcao_${n}_nome`] = String(op.nome || '');
+            registro[`opcao_${n}_valor`] = String((parseFloat(op.valor) || 0).toFixed(2));
+            registro[`opcao_${n}_prazo`] = String(parseInt(op.prazoTotal ?? op.prazoEnvio ?? 0) || 0);
+        });
+
+        supabaseClient.from('fretes_calculados').insert([registro]).then(() => {});
+    } catch (e) {}
+}
+
 async function buscarOpcoesFreteAPI(cep) {
     const peso = calcularPesoTotal();
     const dims = calcularDimensoes();
-    const { data, error } = await supabaseClient.functions.invoke('calcular-frete', {
-        body: { cepDestino: cep, peso, altura: dims.altura, largura: dims.largura, comprimento: dims.comprimento }
-    });
+    const totalPedido = carrinho.reduce((s, i) => s + (i.price || 0), 0);
+    const cacheKey = `${cep}_${peso.toFixed(2)}_${totalPedido.toFixed(2)}`;
+    const cacheHit = freteApiCache[cacheKey];
+    if (cacheHit && (Date.now() - cacheHit.ts) < 120000) {
+        return cacheHit.opcoes;
+    }
+
+    const [resFrete, checkLocal] = await Promise.all([
+        supabaseClient.functions.invoke('calcular-frete', {
+            body: { cepDestino: cep, peso, altura: dims.altura, largura: dims.largura, comprimento: dims.comprimento }
+        }),
+        verificarCepAreaPropria(cep)
+    ]);
+
+    const { data, error } = resFrete;
     if (error) throw error;
 
     const opcoes = [];
@@ -3765,9 +3829,7 @@ async function buscarOpcoesFreteAPI(cep) {
         });
     }
 
-    const checkLocal = await verificarCepAreaPropria(cep);
     if (checkLocal.valido && checkLocal.cidade) {
-        const totalPedido = carrinho.reduce((s, i) => s + (i.price || 0), 0);
         const ep = calcularEntregaPropria(checkLocal.cidade, totalPedido);
         if (ep.encontrado) {
             opcoes.push({
@@ -3779,7 +3841,75 @@ async function buscarOpcoesFreteAPI(cep) {
             });
         }
     }
+
+    freteApiCache[cacheKey] = { ts: Date.now(), opcoes };
     return opcoes;
+}
+
+async function calcularFreteCarrinho() {
+    const cep = document.getElementById('cepCarrinho').value.trim();
+    const erroEl = document.getElementById('freteErroCarrinho');
+    const resultadoEl = document.getElementById('freteResultadoCarrinho');
+    const btn = document.getElementById('btnCalcularFreteCarrinho');
+
+    erroEl.classList.remove('show');
+    resultadoEl.style.display = 'none';
+    resultadoEl.innerHTML = '';
+
+    if (!cep || cep.length < 8) {
+        erroEl.textContent = '⚠️ Digite um CEP válido com 8 dígitos.';
+        erroEl.classList.add('show');
+        return;
+    }
+
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculando...';
+    btn.disabled = true;
+
+    try {
+        const prod = calcularPrazoProducao();
+        const temRestrito = carrinhoTemItemRestritoLocal();
+        const [checkLocal, opcoesBrutas] = await Promise.all([
+            verificarCepAreaPropria(cep),
+            buscarOpcoesFreteAPI(cep)
+        ]);
+        let formatadas = formatarOpcoesFrete(opcoesBrutas, prod);
+
+        if (temRestrito) {
+            formatadas = formatadas.filter(o => o.codigo === 'RETIRADA' || o.isEntregaPropria);
+            if (!checkLocal.valido) {
+                erroEl.innerHTML = `🚫 <strong>Atenção — Área não atendida para envio:</strong><br>Seu carrinho possui itens da categoria <strong>Cestas, Bandejas e Baús</strong>, que <strong>NÃO são enviados fora da nossa área de entrega própria (BH e Região Metropolitana)</strong>.<br>Para este CEP (${cep}), apenas a opção de <strong>Retirada na Loja (BH)</strong> fica liberada — ou remova esses itens do carrinho para enviar pelos Correios/Transportadora.`;
+                erroEl.classList.add('show');
+            }
+        }
+
+        // Grava a simulação em segundo plano para aparecer no Gestor (Fretes 30d)
+        registrarSimulacaoFreteSupabase(cep, formatadas);
+
+        resultadoEl.style.display = 'block';
+        resultadoEl.innerHTML = formatadas.map(op => {
+            const infoPrazo = op.codigo === 'RETIRADA'
+                ? op.detalheRetirada
+                : (op.prazoProducao > 0
+                    ? `${op.prazoTotal} dias úteis (${op.prazoProducao}d produção + ${op.prazoEnvio}d envio)`
+                    : `${op.prazoTotal} dias úteis`);
+            return `<div class="opcao-frete">
+                <div>
+                    <div style="font-weight:700;font-size:13.5px;color:var(--primary-dark);">${op.nome}</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);line-height:1.4;">${infoPrazo}</div>
+                </div>
+                <div style="font-weight:800;font-size:14px;white-space:nowrap;color:${op.valor === 0 ? 'var(--success)' : 'var(--primary)'};">
+                    ${op.valor === 0 ? 'Grátis' : 'R$ ' + op.valor.toFixed(2)}
+                </div>
+            </div>`;
+        }).join('');
+    } catch (error) {
+        erroEl.textContent = '⚠️ Não foi possível calcular o frete agora.';
+        erroEl.classList.add('show');
+        reportarErroSite('Cálculo de Frete no Carrinho', error.message || 'Erro ao consultar transportadoras.');
+    } finally {
+        btn.innerHTML = '<i class="fas fa-calculator"></i> Calcular';
+        btn.disabled = false;
+    }
 }
 
 async function calcularFreteCarrinho() {
@@ -4099,9 +4229,12 @@ async function carregarOpcoesFreteCheckout() {
         }
 
         const temRestrito = carrinhoTemItemRestritoLocal();
-        const checkLocal = await verificarCepAreaPropria(cep);
-        const opcoesBrutas = await buscarOpcoesFreteAPI(cep);
+        const [checkLocal, opcoesBrutas] = await Promise.all([
+            verificarCepAreaPropria(cep),
+            buscarOpcoesFreteAPI(cep)
+        ]);
         let formatadas = formatarOpcoesFrete(opcoesBrutas, checkoutState.producaoDias);
+        registrarSimulacaoFreteSupabase(cep, formatadas);
 
         if (temRestrito) {
             formatadas = formatadas.filter(op => op.codigo === 'RETIRADA' || op.isEntregaPropria);
