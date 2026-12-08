@@ -574,31 +574,67 @@
         .modal-close:hover { background: #e2e8f0; color: var(--primary-dark); }
         @media (max-width: 768px) { .modal { padding: 8px; } .modal-content { margin: 8px auto; padding: 16px 12px; } }
 
-        /* ===== MODAL CATÁLOGO OUTROS FORMATOS ===== */
-        .of-modal-content { max-width: 980px; }
-        .of-filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
-        .of-filtros input, .of-filtros select { padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; background: #fff; }
-        .of-filtros input { flex: 1.5; min-width: 200px; }
-        .of-filtros select { flex: 0.8; min-width: 140px; }
-        .of-lista { display: flex; flex-direction: column; gap: 12px; max-height: 62vh; overflow-y: auto; padding-right: 4px; }
-        .of-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fff; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; }
-        .of-item-top { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
-        .of-thumb { width: 68px; height: 68px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
-        .of-thumb img { width: 100%; height: 100%; object-fit: contain; }
-        .of-meta { flex: 1; min-width: 210px; }
-        .of-meta h4 { font-size: 15.5px; color: var(--primary-dark); margin-bottom: 4px; }
-        .of-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-        .of-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #f1f5f9; color: var(--primary-dark); }
-        .of-badge.minimo { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
-        .of-badge.tamanho { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-        .of-precos-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-        .of-preco-pill { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 12px; }
-        .of-preco-pill strong { color: var(--primary); display: block; font-size: 13px; }
-        .of-preco-pill span { color: var(--text-muted); font-size: 11px; }
-        .of-obs-produto { background: #f8fafc; border-left: 3px solid var(--primary); padding: 7px 10px; border-radius: 6px; font-size: 12px; color: #334155; }
-        .of-acao-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        .of-acao-row input { flex: 1; min-width: 190px; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
-        .btn-of-whats { background: var(--whatsapp); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+        /* ===== MODAL CATÁLOGO OUTROS FORMATOS (ESTILO TABELA EXCEL) ===== */
+        .of-modal-content { max-width: 1120px; }
+        .of-filtros {
+            display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+            margin-bottom: 10px; background: #f8fafc; padding: 10px 12px;
+            border-radius: 10px; border: 1px solid var(--border);
+        }
+        .of-filtros input {
+            padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+            font-size: 13.5px; background: #fff;
+        }
+        .of-filtros input:focus { outline: none; border-color: var(--primary); }
+        #ofBuscaInput { flex: 1.5; min-width: 210px; }
+        #ofBuscaTamanho { flex: 1; min-width: 190px; border-color: #93c5fd; background: #eff6ff; font-weight: 600; }
+        .btn-of-limpar {
+            background: #e2e8f0; color: #334155; border: none; padding: 9px 13px;
+            border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+        }
+        .btn-of-limpar:hover { background: #cbd5e1; }
+        .of-table-wrap {
+            max-height: 64vh; overflow: auto; border: 1px solid #cbd5e1;
+            border-radius: 10px; background: #fff; box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .of-table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 12.5px; }
+        .of-table thead th {
+            position: sticky; top: 0; z-index: 5; background: var(--primary); color: #fff;
+            padding: 9px 10px; text-align: left; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.35px;
+            border-right: 1px solid rgba(255,255,255,0.14); white-space: nowrap;
+        }
+        .of-table thead th:last-child { border-right: none; }
+        .of-table tbody td {
+            padding: 7px 10px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #f1f5f9;
+            vertical-align: middle; color: var(--text-dark);
+        }
+        .of-table tbody td:last-child { border-right: none; }
+        .of-table tbody tr:nth-child(even) { background: #f8fafc; }
+        .of-table tbody tr:hover { background: #eff6ff; }
+        .of-cod-cell {
+            font-family: monospace; font-weight: 700; font-size: 12px;
+            color: var(--primary-dark); background: #f1f5f9; padding: 2px 6px;
+            border-radius: 4px; display: inline-block; white-space: nowrap;
+        }
+        .of-nome-main { font-weight: 700; color: var(--primary-dark); font-size: 12.5px; line-height: 1.3; }
+        .of-desc-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
+        .of-tam-cell {
+            display: inline-block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
+            font-weight: 700; font-size: 11.5px; padding: 2px 7px; border-radius: 5px; white-space: nowrap;
+        }
+        .of-min-cell {
+            display: inline-block; background: #fffbeb; color: #92400e; border: 1px solid #fde68a;
+            font-weight: 700; font-size: 11.5px; padding: 2px 7px; border-radius: 5px; white-space: nowrap;
+        }
+        .of-precos-list { display: flex; flex-wrap: wrap; gap: 4px; }
+        .of-preco-chip {
+            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px;
+            padding: 2px 6px; font-size: 11.5px; white-space: nowrap;
+        }
+        .of-preco-chip strong { color: var(--primary); }
+        .of-preco-chip small { color: var(--text-muted); font-size: 10px; margin-left: 2px; }
+        .of-obs-cell { font-size: 11.5px; color: #475569; max-width: 210px; line-height: 1.35; }
 
         /* ===== CARROSSEL DO PRODUTO ===== */
         .modal-body { display: flex; gap: 26px; flex-wrap: wrap; }
@@ -1096,29 +1132,25 @@
     <div class="modal" id="outrosFormatosModal">
         <div class="modal-content of-modal-content">
             <button class="modal-close" onclick="fecharModal('outrosFormatosModal')">&times;</button>
-            <h2 style="color:var(--primary-dark);margin-bottom:4px;padding-right:36px;"><i class="fas fa-book-open" style="color:var(--primary);"></i> Catálogo — Outros Formatos</h2>
-            <p style="color:var(--text-muted);font-size:13px;margin-bottom:12px;">
-                Consulte códigos, tamanhos, pedido mínimo e valores por quantidade. Para solicitar um modelo, preencha sua observação e chame nosso vendedor no WhatsApp!
+            <h2 style="color:var(--primary-dark);margin-bottom:4px;padding-right:36px;font-size:19px;">
+                <i class="fas fa-table" style="color:var(--primary);"></i> Catálogo — Outros Formatos
+            </h2>
+            <p style="color:var(--text-muted);font-size:12.5px;margin-bottom:10px;">
+                Consulta rápida de códigos, tamanhos, pedido mínimo e preços. Para encomendar, fale conosco pelo WhatsApp do site.
             </p>
             <div class="of-filtros">
-                <input type="search" id="ofBuscaInput" autocomplete="off" placeholder="🔎 Filtrar por modelo, código, tamanho ou descrição..." oninput="renderizarCatalogoOutrosFormatos()">
-                <select id="ofFiltroPedidoMin" onchange="renderizarCatalogoOutrosFormatos()">
-                    <option value="">📦 Pedido Mínimo (Todos)</option>
-                    <option value="10">Até 10 un</option>
-                    <option value="25">Até 25 un</option>
-                    <option value="50">Até 50 un</option>
-                    <option value="100">100+ un</option>
-                </select>
-                <select id="ofFiltroQtd" onchange="renderizarCatalogoOutrosFormatos()">
-                    <option value="">💲 Faixa de Qtd (Todas)</option>
-                    <option value="10">10 un</option>
-                    <option value="25">25 un</option>
-                    <option value="50">50 un</option>
-                    <option value="100">100 un</option>
-                </select>
+                <input type="search" id="ofBuscaInput" autocomplete="off"
+                       placeholder="🔎 Buscar por nome, código, descrição ou observação..."
+                       oninput="renderizarCatalogoOutrosFormatos()">
+                <input type="search" id="ofBuscaTamanho" autocomplete="off"
+                       placeholder="📐 Medida (ex: 15 ou 15x20)"
+                       oninput="renderizarCatalogoOutrosFormatos()">
+                <button type="button" class="btn-of-limpar" onclick="limparFiltrosOutrosFormatos()">
+                    <i class="fas fa-eraser"></i> Limpar
+                </button>
             </div>
             <div style="font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:8px;" id="ofCountLabel"></div>
-            <div class="of-lista" id="ofListaProdutos"></div>
+            <div class="of-table-wrap" id="ofListaProdutos"></div>
         </div>
     </div>
 
@@ -2558,14 +2590,54 @@ function mostrarLoading(mostrar) {
 }
 
 // ============================================================
-// MODAL CATÁLOGO OUTROS FORMATOS (BANNER 1)
+// MODAL CATÁLOGO OUTROS FORMATOS (BANNER 1 — TABELA + FILTRO DE MEDIDAS)
 // ============================================================
 function abrirCatalogoOutrosFormatos() {
-    document.getElementById('ofBuscaInput').value = '';
-    document.getElementById('ofFiltroPedidoMin').value = '';
-    document.getElementById('ofFiltroQtd').value = '';
+    const bGeral = document.getElementById('ofBuscaInput');
+    const bTam = document.getElementById('ofBuscaTamanho');
+    if (bGeral) bGeral.value = '';
+    if (bTam) bTam.value = '';
     renderizarCatalogoOutrosFormatos();
     document.getElementById('outrosFormatosModal').style.display = 'block';
+}
+
+function limparFiltrosOutrosFormatos() {
+    const bGeral = document.getElementById('ofBuscaInput');
+    const bTam = document.getElementById('ofBuscaTamanho');
+    if (bGeral) bGeral.value = '';
+    if (bTam) bTam.value = '';
+    renderizarCatalogoOutrosFormatos();
+}
+
+function extrairMedidasNumericas(texto) {
+    if (!texto) return [];
+    const matches = String(texto).replace(/,/g, '.').match(/\d+(?:\.\d+)?/g);
+    return matches ? matches.map(n => parseFloat(n)).filter(n => !isNaN(n)) : [];
+}
+
+function todasMedidasPresentes(medidasItem, medidasBuscadas) {
+    if (medidasBuscadas.length === 0) return true;
+    if (medidasItem.length === 0) return false;
+    const disponiveis = [...medidasItem];
+    for (const alvo of medidasBuscadas) {
+        const idx = disponiveis.indexOf(alvo);
+        if (idx === -1) return false;
+        disponiveis.splice(idx, 1);
+    }
+    return true;
+}
+
+function itemCombinaComMedidas(p, medidasBuscadas) {
+    if (medidasBuscadas.length === 0) return true;
+    const fontesMedidas = [];
+    if (p.tamanhos) fontesMedidas.push(p.tamanhos);
+    p.quantities.forEach(q => { if (q.dimensions) fontesMedidas.push(q.dimensions); });
+    if (fontesMedidas.length === 0 && p.name) fontesMedidas.push(p.name);
+
+    return fontesMedidas.some(fonte => {
+        const medidasItem = extrairMedidasNumericas(fonte);
+        return todasMedidasPresentes(medidasItem, medidasBuscadas);
+    });
 }
 
 function renderizarCatalogoOutrosFormatos() {
@@ -2574,113 +2646,80 @@ function renderizarCatalogoOutrosFormatos() {
     if (!listaEl) return;
 
     const termo = (document.getElementById('ofBuscaInput')?.value || '').trim().toLowerCase();
-    const filtroMin = document.getElementById('ofFiltroPedidoMin')?.value || '';
-    const filtroQtd = parseInt(document.getElementById('ofFiltroQtd')?.value || '0');
+    const termoTamanho = (document.getElementById('ofBuscaTamanho')?.value || '').trim();
+    const medidasBuscadas = extrairMedidasNumericas(termoTamanho);
     const isRevendedor = usuarioLogado && usuarioLogado.isRevendedor;
 
     let itens = [...OUTROS_FORMATOS_DATA];
+
     if (termo) {
         itens = itens.filter(p =>
             p.name.toLowerCase().includes(termo) ||
             p.description.toLowerCase().includes(termo) ||
             (p.codigo && p.codigo.toLowerCase().includes(termo)) ||
             (p.tamanhos && p.tamanhos.toLowerCase().includes(termo)) ||
-            (p.observacoes && p.observacoes.toLowerCase().includes(termo)) ||
-            p.quantities.some(q => (q.dimensions || '').toLowerCase().includes(termo))
+            (p.observacoes && p.observacoes.toLowerCase().includes(termo))
         );
     }
 
-    if (filtroMin) {
-        itens = itens.filter(p => {
-            const minNum = parseInt(String(p.pedidoMinimo || '').replace(/\D/g, '')) || (p.quantities[0]?.qty || 0);
-            if (filtroMin === '10') return minNum <= 10;
-            if (filtroMin === '25') return minNum <= 25;
-            if (filtroMin === '50') return minNum <= 50;
-            if (filtroMin === '100') return minNum >= 100;
-            return true;
-        });
+    if (medidasBuscadas.length > 0) {
+        itens = itens.filter(p => itemCombinaComMedidas(p, medidasBuscadas));
     }
 
-    if (filtroQtd > 0) {
-        itens = itens.filter(p => p.quantities.some(q => q.qty === filtroQtd));
-    }
-
-    countEl.textContent = `${itens.length} modelo(s) encontrado(s)`;
+    countEl.textContent = `${itens.length} modelo(s) encontrado(s)` +
+        (medidasBuscadas.length > 0 ? ` · Filtro de medida: ${medidasBuscadas.join(' x ')}` : '');
 
     if (itens.length === 0) {
-        listaEl.innerHTML = `<div style="text-align:center;padding:34px;color:var(--text-muted);background:#f8fafc;border-radius:10px;border:1px dashed #cbd5e1;">
-            <i class="fas fa-box-open" style="font-size:34px;color:#cbd5e1;margin-bottom:8px;display:block;"></i>
-            Nenhum modelo encontrado em Outros Formatos.
+        listaEl.innerHTML = `<div style="text-align:center;padding:34px;color:var(--text-muted);">
+            <i class="fas fa-search" style="font-size:28px;color:#cbd5e1;margin-bottom:8px;display:block;"></i>
+            Nenhum modelo encontrado para esse filtro.
         </div>`;
         return;
     }
 
-    listaEl.innerHTML = itens.map(p => {
-        const imgUrl = p.images && p.images[0] ? (p.images[0].startsWith('//') ? 'https:' + p.images[0] : p.images[0]) : '';
-        const medidasExtra = p.tamanhos || p.quantities.map(q => q.dimensions).filter(Boolean).join(' · ') || 'Consulte medidas';
-        const pedidoMinTxt = p.pedidoMinimo ? (/\d/.test(p.pedidoMinimo) && !/[a-zA-Z]/.test(p.pedidoMinimo) ? `${p.pedidoMinimo} un` : p.pedidoMinimo) : (p.quantities[0] ? `${p.quantities[0].qty} un` : 'Sob consulta');
+    const linhasHtml = itens.map(p => {
+        const medidasExtra = p.tamanhos || p.quantities.map(q => q.dimensions).filter(Boolean).join(' · ') || '—';
+        const pedidoMinTxt = p.pedidoMinimo
+            ? (/\d/.test(p.pedidoMinimo) && !/[a-zA-Z]/.test(p.pedidoMinimo) ? `${p.pedidoMinimo} un` : p.pedidoMinimo)
+            : (p.quantities[0] ? `${p.quantities[0].qty} un` : '—');
 
         const precosHtml = p.quantities.length > 0
-            ? p.quantities.map(q => {
+            ? `<div class="of-precos-list">` + p.quantities.map(q => {
                 const precoTotalPacote = isRevendedor ? (q.price * (1 - DESCONTO_REVENDEDOR)) : q.price;
                 const unitario = q.qty > 0 ? (precoTotalPacote / q.qty) : 0;
-                return `<div class="of-preco-pill">
-                    <strong>${q.qty} un: R$ ${precoTotalPacote.toFixed(2)}</strong>
-                    <span>R$ ${unitario.toFixed(2)}/un${isRevendedor ? ' (Revenda)' : ''}</span>
-                </div>`;
-            }).join('')
-            : '<span style="font-size:12px;color:var(--text-muted);">Valores sob consulta com o vendedor</span>';
+                return `<span class="of-preco-chip" title="R$ ${unitario.toFixed(2)} por unidade">
+                    <strong>${q.qty} un:</strong> R$ ${precoTotalPacote.toFixed(2)}
+                    ${q.qty > 1 ? `<small>(R$ ${unitario.toFixed(2)}/un)</small>` : ''}
+                </span>`;
+            }).join('') + `</div>`
+            : `<span style="font-size:11.5px;color:var(--text-muted);">Sob consulta</span>`;
 
-        return `<div class="of-item">
-            <div class="of-item-top">
-                <div class="of-thumb">
-                    ${imgUrl ? `<img src="${imgUrl}" alt="${p.name}" loading="lazy">` : `<i class="fas fa-cube" style="font-size:24px;color:#94a3b8;"></i>`}
-                </div>
-                <div class="of-meta">
-                    <h4>${p.name}</h4>
-                    <div class="of-badges">
-                        <span class="of-badge">Cód: ${p.codigo || '---'}</span>
-                        <span class="of-badge tamanho"><i class="fas fa-ruler-combined"></i> ${medidasExtra}</span>
-                        <span class="of-badge minimo"><i class="fas fa-layer-group"></i> Pedido mín: ${pedidoMinTxt}</span>
-                    </div>
-                    ${p.description ? `<p style="font-size:12.5px;color:#475569;line-height:1.45;">${p.description}</p>` : ''}
-                </div>
-            </div>
-            <div class="of-precos-grid">${precosHtml}</div>
-            ${p.observacoes ? `<div class="of-obs-produto"><strong><i class="fas fa-info-circle"></i> Observações do modelo:</strong> ${p.observacoes}</div>` : ''}
-            <div class="of-acao-row">
-                <input type="text" id="ofObsCliente-${p.id}" autocomplete="off" placeholder="Suas observações (ex: quantidade desejada, cor, dúvidas)...">
-                <button type="button" class="btn-of-whats" onclick="chamarWhatsAppOutrosFormatos(${p.id})">
-                    <i class="fab fa-whatsapp"></i> Chamar Vendedor
-                </button>
-            </div>
-        </div>`;
+        return `<tr>
+            <td><span class="of-cod-cell">${p.codigo || '---'}</span></td>
+            <td>
+                <div class="of-nome-main">${p.name}</div>
+                ${p.description ? `<div class="of-desc-sub">${p.description}</div>` : ''}
+            </td>
+            <td><span class="of-tam-cell">${medidasExtra}</span></td>
+            <td><span class="of-min-cell">${pedidoMinTxt}</span></td>
+            <td>${precosHtml}</td>
+            <td><div class="of-obs-cell">${p.observacoes || '—'}</div></td>
+        </tr>`;
     }).join('');
-}
 
-function chamarWhatsAppOutrosFormatos(productId) {
-    const p = OUTROS_FORMATOS_DATA.find(x => x.id === productId);
-    if (!p) return;
-    const obsInput = document.getElementById(`ofObsCliente-${productId}`);
-    const obsCliente = obsInput ? obsInput.value.trim() : '';
-    const isRevendedor = usuarioLogado && usuarioLogado.isRevendedor;
-    const medidas = p.tamanhos || p.quantities.map(q => q.dimensions).filter(Boolean).join(' / ') || 'Padrão';
-    const min = p.pedidoMinimo || (p.quantities[0]?.qty ? `${p.quantities[0].qty} un` : 'A consultar');
-    const tabela = p.quantities.map(q => {
-        const val = isRevendedor ? (q.price * (1 - DESCONTO_REVENDEDOR)) : q.price;
-        return `${q.qty}un = R$ ${val.toFixed(2)}`;
-    }).join(' | ');
-
-    let msg = `Olá! Tenho interesse neste modelo do catálogo *Outros Formatos*:\n\n` +
-        `📦 *Modelo:* ${p.name}\n` +
-        `🔖 *Código:* ${p.codigo || '---'}\n` +
-        `📐 *Tamanho:* ${medidas}\n` +
-        `📊 *Pedido mínimo:* ${min}\n` +
-        (tabela ? `💲 *Valores:* ${tabela}\n` : '') +
-        (obsCliente ? `\n📝 *Minhas observações:* ${obsCliente}\n` : '') +
-        `\nPode me atender?`;
-
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    listaEl.innerHTML = `<table class="of-table">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Produto / Descrição</th>
+                <th>Tamanho</th>
+                <th>Ped. Mín.</th>
+                <th>Preços${isRevendedor ? ' (Revenda)' : ''}</th>
+                <th>Observações</th>
+            </tr>
+        </thead>
+        <tbody>${linhasHtml}</tbody>
+    </table>`;
 }
 
 // ============================================================
