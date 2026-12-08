@@ -1982,7 +1982,8 @@ function isHojeDomingoBH() {
 function getMensagemRetiradaLoja(prodDias) {
     const domingo = isHojeDomingoBH();
     if (prodDias > 0) {
-        return `🏭 Produção: ${prodDias}d úteis · Após pronto, prazo mínimo de 3h para retirada · 🚫 Não abrimos aos domingos · ⚠️ Consulte seu vendedor antes de retirar para confirmar se já está liberado.`;
+        const totalRetirada = prodDias + 1;
+        return `Prazo para retirada: ${totalRetirada} dias úteis (${prodDias}d produção + 1d para retirada) · 🚫 Não abrimos aos domingos · ⚠️ Consulte seu vendedor antes de retirar.`;
     }
     return domingo
         ? `⏱️ Prazo mínimo: 3h em dias úteis · 🚫 Hoje é domingo (loja fechada, sem retirada) · ⚠️ Antes da retirada, consulte seu vendedor se já está liberado.`
@@ -2956,9 +2957,7 @@ function gerarResumoCarrinhoNoProdutoHtml(product) {
     const detalhes = itensProd.map(i => `${i.qty}×${i.step}`).join(' + ');
 
     if (product.vender_zerado && totalUnidades > product.stock) {
-        const infoPrazo = product.stock > 0
-            ? `🏭 ${product.stock} un estoque + ${totalUnidades - product.stock} un prod. (${prazo}d)`
-            : `🏭 Sob encomenda (${prazo}d úteis)`;
+       const infoPrazo = `🏭 Lote em produção (${totalUnidades} un · ${prazo}d úteis)`;
         return {
             classe: 'price-display producao-aviso',
             html: `🛒 No carrinho: <strong>${totalUnidades} un</strong> (${detalhes}) · <strong>R$ ${totalPreco.toFixed(2)}</strong><br><span style="font-size:10.5px;font-weight:600;">${infoPrazo}</span>`
@@ -3462,17 +3461,13 @@ function abrirCarrinho() {
         const prazoProducao = product ? (product.productionDays || 7) : (item.productionDays || 7);
         const totalUnProd = totalPorProduto[item.productId] || 0;
 
-        let stockStatusHtml = '';
+       let stockStatusHtml = '';
         if (!podeZerado && totalUnProd > estoqueAtual) {
             stockStatusHtml = `<span class="stock-badge esgotado"><i class="fas fa-exclamation-triangle"></i> Estoque disponível: ${estoqueAtual} un</span>`;
         } else if (totalUnProd > estoqueAtual) {
             temEstoqueEProducao = true;
             if (prazoProducao > prazoProdGeral) prazoProdGeral = prazoProducao;
-            if (estoqueAtual > 0) {
-                stockStatusHtml = `<span class="stock-badge production"><i class="fas fa-industry"></i> ${estoqueAtual} un estoque + ${totalUnProd - estoqueAtual} un produção (${prazoProducao}d úteis)</span>`;
-            } else {
-                stockStatusHtml = `<span class="stock-badge production"><i class="fas fa-industry"></i> Sob encomenda · Produção: ${prazoProducao} dias úteis</span>`;
-            }
+            stockStatusHtml = `<span class="stock-badge production"><i class="fas fa-industry"></i> Sob encomenda (produção total · ${prazoProducao} dias úteis)</span>`;
         } else {
             stockStatusHtml = `<span class="stock-badge available"><i class="fas fa-check-circle"></i> Pronta entrega (envio imediato)</span>`;
         }
@@ -4153,10 +4148,16 @@ async function carregarOpcoesFreteCheckout() {
                 document.getElementById('stepIndicator3').style.fontWeight = '700';
 
                 if (op.codigo === 'RETIRADA') {
-                    retiradaBox.innerHTML = `<strong><i class="fas fa-store"></i> Regras para Retirada na Loja (São Geraldo - BH):</strong><br>
-                        • <strong>Prazo mínimo:</strong> 3 horas para pedidos com itens em estoque.<br>
-                        • <strong>Atenção:</strong> Antes de ir retirar, <strong>consulte seu vendedor</strong> se o pedido já está liberado para evitar transtornos.<br>
-                        • <strong>Domingos:</strong> Não abrimos aos domingos (não há retirada aos domingos).`;
+                    const prodCheck = checkoutState.producaoDias || 0;
+                    retiradaBox.innerHTML = prodCheck > 0
+                        ? `<strong><i class="fas fa-store"></i> Regras para Retirada na Loja (São Geraldo - BH):</strong><br>
+                           • <strong>Prazo para retirada:</strong> ${prodCheck + 1} dias úteis (${prodCheck} dias de produção + 1 dia para liberação na loja).<br>
+                           • <strong>Atenção:</strong> Antes de ir retirar, <strong>consulte seu vendedor</strong> se o pedido já está liberado para evitar transtornos.<br>
+                           • <strong>Domingos:</strong> Não abrimos aos domingos (não há retirada aos domingos).`
+                        : `<strong><i class="fas fa-store"></i> Regras para Retirada na Loja (São Geraldo - BH):</strong><br>
+                           • <strong>Prazo mínimo:</strong> 3 horas para pedidos com itens em estoque.<br>
+                           • <strong>Atenção:</strong> Antes de ir retirar, <strong>consulte seu vendedor</strong> se o pedido já está liberado para evitar transtornos.<br>
+                           • <strong>Domingos:</strong> Não abrimos aos domingos (não há retirada aos domingos).`;
                     retiradaBox.classList.add('show');
                 } else {
                     retiradaBox.classList.remove('show');
