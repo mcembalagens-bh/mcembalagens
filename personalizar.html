@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personalize suas embalagens na MC Embalagens BH: Caixas Kraft, Caixas Brancas, Sacolas Kraft, Sacolas Plásticas Vazadas e Caixas Cartonadas.">
+    <title>Personalizados — MC Embalagens BH</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMWEzYTVjIi8+PHRleHQgeD0iNTAiIHk9IjUwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1MCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj5NQzwvdGV4dD48L3N2Zz4=">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a3a5c;
+            --primary-dark: #0d1b2a;
+            --teal: #0f766e;
+            --accent: #f39c12;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #1da851;
+            --bg-page: #f4f6f9;
+            --border: #e5e7eb;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --shadow-sm: 0 2px 8px rgba(13, 27, 42, 0.06);
+            --shadow-md: 0 8px 22px rgba(13, 27, 42, 0.10);
+            --radius: 14px;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-dark);
+            padding-bottom: 82px;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--primary);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.14);
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .logo img { height: 40px; width: auto; display: block; object-fit: contain; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .btn-voltar {
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.28);
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-voltar:hover { background: rgba(255,255,255,0.24); }
+        .btn-whats-top {
+            background: var(--whatsapp);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-whats-top:hover { background: var(--whatsapp-dark); }
+        @media (max-width: 600px) {
+            .header { padding: 10px 12px; }
+            .logo img { height: 32px; }
+            .btn-voltar span, .btn-whats-top span { display: none; }
+            .btn-voltar, .btn-whats-top { padding: 8px 11px; }
+        }
+
+        /* HERO ENXUTO */
+        .hero {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 58%, #0f766e 100%);
+            color: #fff;
+            text-align: center;
+            padding: 38px 18px 42px;
+        }
+        .hero h1 { font-size: clamp(24px, 3.8vw, 36px); font-weight: 800; margin-bottom: 8px; }
+        .hero p { font-size: 15px; opacity: 0.92; max-width: 600px; margin: 0 auto 20px; }
+        .btn-hero-whats {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--whatsapp);
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15.5px;
+            box-shadow: 0 6px 18px rgba(37,211,102,0.32);
+        }
+        .btn-hero-whats:hover { background: var(--whatsapp-dark); }
+
+        /* CONTEÚDO */
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 16px; }
+        .section-title {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        /* TÉCNICAS (4 CARDS CURTOS) */
+        .tecnicas-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+        @media (max-width: 900px) { .tecnicas-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+        .tecnica-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .tecnica-badge {
+            width: 42px; height: 42px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 18px;
+        }
+        .tecnica-badge.adesivo { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+        .tecnica-badge.silk { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .tecnica-badge.transfer { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .tecnica-badge.laser { background: linear-gradient(135deg, #d97706, #b45309); }
+        .tecnica-card h3 { font-size: 15.5px; color: var(--primary-dark); }
+        .tecnica-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+
+        /* FILTRO CATEGORIAS */
+        .filtros {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .filtro-btn {
+            background: #fff;
+            border: 1.5px solid #cbd5e1;
+            color: var(--primary-dark);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filtro-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* GALERIA DE MODELOS */
+        .modelos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        @media (max-width: 960px) { .modelos-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
+        .modelo-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .modelo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+        .modelo-foto {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #f8fafc;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .modelo-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .modelo-foto-placeholder {
+            text-align: center;
+            padding: 16px;
+            color: #94a3b8;
+        }
+        .modelo-foto-placeholder i { font-size: 38px; margin-bottom: 8px; display: block; color: var(--primary); opacity: 0.45; }
+        .modelo-foto-placeholder span { font-size: 12px; font-weight: 600; display: block; }
+
+        .modelo-cat-tag {
+            position: absolute;
+            top: 8px; left: 8px;
+            background: rgba(13, 27, 42, 0.82);
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .modelo-info {
+            padding: 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .modelo-info h3 { font-size: 15px; color: var(--primary-dark); line-height: 1.3; }
+        .modelo-info p { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+        .tecnicas-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+        .tecnica-pill {
+            background: #f1f5f9;
+            color: var(--primary);
+            border: 1px solid #e2e8f0;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        .btn-modelo-whats {
+            margin-top: auto;
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-modelo-whats:hover { background: var(--whatsapp-dark); }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 10px; margin: 20px auto; }
+            .section-title { font-size: 17.5px; }
+            .tecnica-card { padding: 12px; }
+            .modelo-info { padding: 10px; }
+            .modelo-info h3 { font-size: 13.5px; }
+            .modelo-info p { font-size: 11.5px; }
+            .btn-modelo-whats { font-size: 12px; padding: 9px 8px; }
+        }
+
+        /* ZOOM FOTO */
+        .zoom-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.92); z-index: 9999;
+            align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+        }
+        .zoom-modal.open { display: flex; }
+        .zoom-modal img { max-width: 95%; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+        .zoom-close { position: absolute; top: 18px; right: 24px; font-size: 34px; color: #fff; background: none; border: none; cursor: pointer; }
+
+        /* FOOTER & BOTTOM NAV */
+        .footer-simples {
+            background: var(--primary-dark);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 26px 16px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+        .footer-simples a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--primary); display: flex; justify-content: space-around; align-items: center;
+            padding: 8px 0 10px; box-shadow: 0 -2px 12px rgba(0,0,0,0.15); z-index: 1000;
+        }
+        .nav-item {
+            background: transparent; border: none; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; color: rgba(255,255,255,0.78);
+            cursor: pointer; padding: 4px 10px; gap: 3px; flex: 1; text-decoration: none;
+        }
+        .nav-item i { font-size: 19px; }
+        .nav-item span { font-size: 10.5px; font-weight: 500; }
+        .nav-item.active, .nav-item:hover { color: #fff; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="MC Embalagens BH">
+                <img src="https://cdn.awsli.com.br/1608/1608652/arquivos/logo-mc-2026-branca.webp" alt="MC Embalagens BH">
+            </a>
+            <div class="header-actions">
+                <a href="index.html" class="btn-voltar">
+                    <i class="fas fa-store"></i> <span>Voltar para a Loja</span>
+                </a>
+                <a href="https://wa.me/5531984834383?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20embalagens%20personalizadas." target="_blank" class="btn-whats-top">
+                    <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Embalagens Personalizadas com a Sua Marca</h1>
+        <p>Conheça nossas técnicas e modelos disponíveis. Orçamentos e detalhes direto pelo WhatsApp!</p>
+        <a href="https://wa.me/5531984834383?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Personalizados%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" class="btn-hero-whats">
+            <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+        </a>
+    </section>
+
+    <main class="container">
+        <!-- TÉCNICAS DE PERSONALIZAÇÃO -->
+        <h2 class="section-title" id="tecnicas"><i class="fas fa-palette" style="color:var(--teal);"></i> Técnicas de Personalização</h2>
+        <div class="tecnicas-grid">
+            <div class="tecnica-card">
+                <div class="tecnica-badge adesivo"><i class="fas fa-sticky-note"></i></div>
+                <h3>Adesivo</h3>
+                <p>Rótulo impresso em alta definição com cores vivas. Ideal para artes coloridas e tiragens menores.</p>
+            </div>
+            <div class="tecnica-card">
+                <div class="tecnica-badge silk"><i class="fas fa-paint-roller"></i></div>
+                <h3>Silk Screen</h3>
+                <p>Tinta gravada direto na caixa ou sacola. Acabamento resistente e ótimo custo em quantidade.</p>
+            </div>
+            <div class="tecnica-card">
+                <div class="tecnica-badge transfer"><i class="fas fa-layer-group"></i></div>
+                <h3>Transfer</h3>
+                <p>Impressão colorida transferida a quente direto no papel, sem fundo de adesivo.</p>
+            </div>
+            <div class="tecnica-card">
+                <div class="tecnica-badge laser"><i class="fas fa-bolt"></i></div>
+                <h3>Laser</h3>
+                <p>Gravação de precisão sem tinta, com efeito sofisticado direto no material.</p>
+            </div>
+        </div>
+
+        <!-- MODELOS POR CATEGORIA -->
+        <h2 class="section-title" id="modelos"><i class="fas fa-images" style="color:var(--primary);"></i> Modelos Personalizados</h2>
+        <div class="filtros" id="filtrosCat">
+            <button type="button" class="filtro-btn active" onclick="filtrarModelos('todas', this)">Todos</button>
+            <button type="button" class="filtro-btn" onclick="filtrarModelos('caixas-kraft', this)">Caixas Kraft</button>
+            <button type="button" class="filtro-btn" onclick="filtrarModelos('caixas-brancas', this)">Caixas Brancas</button>
+            <button type="button" class="filtro-btn" onclick="filtrarModelos('sacolas-kraft', this)">Sacolas Kraft</button>
+            <button type="button" class="filtro-btn" onclick="filtrarModelos('sacolas-plasticas', this)">Sacolas Plásticas Vazadas</button>
+            <button type="button" class="filtro-btn" onclick="filtrarModelos('caixas-cartonadas', this)">Caixas Cartonadas</button>
+        </div>
+
+        <div class="modelos-grid" id="modelosGrid"></div>
+    </main>
+
+    <div class="zoom-modal" id="zoomModal" onclick="fecharZoom()">
+        <button class="zoom-close" onclick="fecharZoom()">&times;</button>
+        <img id="zoomImg" src="" alt="Foto ampliada">
+    </div>
+
+    <footer class="footer-simples">
+        <p><strong>MC Embalagens BH</strong> · WhatsApp: (31) 98483-4383 · Belo Horizonte - MG</p>
+        <p style="margin-top:6px;"><a href="index.html">Voltar para a Loja Virtual</a></p>
+    </footer>
+
+    <nav class="bottom-nav">
+        <a class="nav-item" href="index.html"><i class="fas fa-store"></i><span>Loja</span></a>
+        <a class="nav-item active" href="#modelos"><i class="fas fa-images"></i><span>Modelos</span></a>
+        <a class="nav-item" href="#tecnicas"><i class="fas fa-palette"></i><span>Técnicas</span></a>
+        <a class="nav-item" href="https://wa.me/5531984834383?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20personalizados." target="_blank"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+    </nav>
+
+    <script>
+        const WHATSAPP_NUMBER = '5531984834383';
+
+        // 👉 COLE AQUI AS URLs DAS SUAS FOTOS EM "imagem: '...'"
+        const MODELOS_PERSONALIZADOS = [
+            {
+                categoria: 'caixas-kraft',
+                categoriaNome: 'Caixas Kraft',
+                titulo: 'Caixa Kraft com Adesivo',
+                descricao: 'Personalização com rótulo adesivo colorido na tampa ou lateral.',
+                tecnicas: ['Adesivo'],
+                imagem: ''
+            },
+            {
+                categoria: 'caixas-kraft',
+                categoriaNome: 'Caixas Kraft',
+                titulo: 'Caixa Kraft em Silk Screen',
+                descricao: 'Impressão direta no papel kraft com tinta sólida.',
+                tecnicas: ['Silk Screen'],
+                imagem: ''
+            },
+            {
+                categoria: 'caixas-kraft',
+                categoriaNome: 'Caixas Kraft',
+                titulo: 'Caixa Kraft em Transfer ou Laser',
+                descricao: 'Logo colorida em transfer ou gravação sofisticada a laser.',
+                tecnicas: ['Transfer', 'Laser'],
+                imagem: ''
+            },
+            {
+                categoria: 'caixas-brancas',
+                categoriaNome: 'Caixas Brancas',
+                titulo: 'Caixa Branca Personalizada',
+                descricao: 'Realça artes coloridas e logos em acabamento limpo e elegante.',
+                tecnicas: ['Adesivo', 'Silk Screen', 'Transfer'],
+                imagem: ''
+            },
+            {
+                categoria: 'sacolas-kraft',
+                categoriaNome: 'Sacolas Kraft',
+                titulo: 'Sacola Kraft Personalizada',
+                descricao: 'Sacolas em papel kraft com sua marca impressa.',
+                tecnicas: ['Silk Screen', 'Adesivo', 'Transfer'],
+                imagem: ''
+            },
+            {
+                categoria: 'sacolas-plasticas',
+                categoriaNome: 'Sacolas Plásticas',
+                titulo: 'Sacola Plástica Vazada (Boca de Palhaço)',
+                descricao: 'Modelo alça vazada boca de palhaço personalizada com a sua logo.',
+                tecnicas: ['Silk Screen', 'Adesivo'],
+                imagem: ''
+            },
+            {
+                categoria: 'caixas-cartonadas',
+                categoriaNome: 'Caixas Cartonadas',
+                titulo: 'Caixa Cartonada Personalizada',
+                descricao: 'Caixas rígidas de alto padrão para kits, presentes e produtos especiais.',
+                tecnicas: ['Laser', 'Silk Screen', 'Transfer', 'Adesivo'],
+                imagem: ''
+            }
+        ];
+
+        let filtroAtual = 'todas';
+
+        function renderizarModelos() {
+            const grid = document.getElementById('modelosGrid');
+            const lista = filtroAtual === 'todas'
+                ? MODELOS_PERSONALIZADOS
+                : MODELOS_PERSONALIZADOS.filter(m => m.categoria === filtroAtual);
+
+            grid.innerHTML = lista.map(m => {
+                const msg = encodeURIComponent(`Olá! Tenho interesse em *${m.titulo}* (${m.categoriaNome}). Pode me passar informações e orçamento?`);
+                const fotoHtml = m.imagem
+                    ? `<img src="${m.imagem}" alt="${m.titulo}" loading="lazy">`
+                    : `<div class="modelo-foto-placeholder"><i class="fas fa-camera"></i><span>${m.titulo}</span></div>`;
+
+                const pills = m.tecnicas.map(t => `<span class="tecnica-pill">${t}</span>`).join('');
+
+                return `<article class="modelo-card">
+                    <div class="modelo-foto" onclick="${m.imagem ? `abrirZoom('${m.imagem}')` : ''}">
+                        <span class="modelo-cat-tag">${m.categoriaNome}</span>
+                        ${fotoHtml}
+                    </div>
+                    <div class="modelo-info">
+                        <h3>${m.titulo}</h3>
+                        <p>${m.descricao}</p>
+                        <div class="tecnicas-pills">${pills}</div>
+                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" class="btn-modelo-whats">
+                            <i class="fab fa-whatsapp"></i> Orçar no WhatsApp
+                        </a>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function filtrarModelos(cat, btn) {
+            filtroAtual = cat;
+            document.querySelectorAll('#filtrosCat .filtro-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderizarModelos();
+        }
+
+        function abrirZoom(src) {
+            if (!src) return;
+            document.getElementById('zoomImg').src = src;
+            document.getElementById('zoomModal').classList.add('open');
+        }
+
+        function fecharZoom() {
+            document.getElementById('zoomModal').classList.remove('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderizarModelos);
+    </script>
+</body>
+</html>
