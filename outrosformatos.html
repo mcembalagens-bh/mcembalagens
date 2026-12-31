@@ -346,7 +346,7 @@
             <div class="page-header">
                 <div>
                     <h1><i class="fas fa-table" style="color:var(--primary);"></i> Catálogo — Outros Formatos</h1>
-                    <p>Consulta rápida de códigos, tamanhos, pedido mínimo e preços. Para encomendar, clique no botão do WhatsApp.</p>
+                    <p>Consulta rápida de códigos, tamanhos, pedido mínimo e preços para encomendas. Para pedir, clique no botão do WhatsApp.</p>
                 </div>
                 <span class="badge-revenda" id="badgeRevenda"><i class="fas fa-crown"></i> Preços com 10% OFF (Revendedor)</span>
             </div>
@@ -382,6 +382,98 @@
 
         function normalizarTexto(t) {
             return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        }
+
+        function isCategoriaOutrosFormatos(cat) {
+            return normalizarTexto(cat) === 'outros formatos';
+        }
+
+        function construirAssinaturasPortfolio(produtosLista) {
+            const assinaturas = new Set();
+            const produtosInfo = [];
+            const pad2 = (n) => String(parseInt(n, 10)).padStart(2, '0');
+
+            (produtosLista || []).forEach(p => {
+                if (isCategoriaOutrosFormatos(p.categoria)) return;
+                if (String(p.produto_ativado || 'SIM').toUpperCase() !== 'SIM') return;
+
+                const nome = String(p.nome || '');
+                const cod = String(p.codigo_produto || '').trim();
+                const tamanhos = String(p.tamanhos || '');
+                const textoDim = `${nome} ${tamanhos}`;
+                const nomeSemUnidades = nome.replace(/\b\d+\s*(?:un(?:idades?)?|pçs?|pecas?|cm|mm|kg|g|ml|l)\b/gi, ' ');
+
+                const refs = new Set();
+                const matchesRefNome = nomeSemUnidades.match(/\b\d{3,5}\b/g) || [];
+                matchesRefNome.forEach(r => refs.add(r));
+                const codDigits = cod.replace(/\D/g, '');
+                if (codDigits.length >= 3 && codDigits.length <= 6) refs.add(codDigits);
+
+                const triplets = [];
+                const regex3D = /(\d{1,3})\s*[xX×]\s*(\d{1,3})\s*[xX×]\s*(\d{1,3})/g;
+                let m3;
+                while ((m3 = regex3D.exec(textoDim)) !== null) {
+                    const d1 = parseInt(m3[1], 10), d2 = parseInt(m3[2], 10), d3 = parseInt(m3[3], 10);
+                    triplets.push([d1, d2, d3]);
+                    refs.forEach(ref => {
+                        assinaturas.add(`${pad2(d1)}${pad2(d2)}${pad2(d3)}${ref}`);
+                        assinaturas.add(`${d1}${d2}${d3}${ref}`);
+                    });
+                }
+
+                const regex2D = /(?:^|[^\dxX×])(\d{1,3})\s*[xX×]\s*(\d{1,3})(?!\s*[xX×]\s*\d)/g;
+                let m2;
+                while ((m2 = regex2D.exec(textoDim)) !== null) {
+                    const d1 = parseInt(m2[1], 10), d2 = parseInt(m2[2], 10);
+                    refs.forEach(ref => {
+                        assinaturas.add(`${pad2(d1)}${pad2(d2)}${ref}`);
+                        assinaturas.add(`${d1}${d2}${ref}`);
+                    });
+                }
+
+                const codLimpo = cod.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                if (codLimpo.length >= 6) assinaturas.add(codLimpo);
+
+                produtosInfo.push({
+                    nomeLower: nome.toLowerCase(),
+                    nomeDigitos: nome.replace(/\D/g, ''),
+                    codLimpo,
+                    codDigits,
+                    triplets
+                });
+            });
+
+            return { assinaturas, produtosInfo };
+        }
+
+        function isOutrosFormatosDuplicado(p, portfolioInfo) {
+            if (!p || !isCategoriaOutrosFormatos(p.categoria) || !portfolioInfo) return false;
+            const codLimpo = String(p.codigo_produto || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+            const codDigits = String(p.codigo_produto || '').replace(/\D/g, '');
+            if (!codLimpo && !codDigits) return false;
+
+            if (codLimpo && portfolioInfo.assinaturas.has(codLimpo)) return true;
+            if (codDigits && portfolioInfo.assinaturas.has(codDigits)) return true;
+
+            if (codDigits.length === 10) {
+                const m1 = parseInt(codDigits.slice(0, 2), 10);
+                const m2 = parseInt(codDigits.slice(2, 4), 10);
+                const m3 = parseInt(codDigits.slice(4, 6), 10);
+                const ref = codDigits.slice(6, 10);
+                for (const info of portfolioInfo.produtosInfo) {
+                    const temMedida = info.triplets.some(([d1, d2, d3]) => d1 === m1 && d2 === m2 && d3 === m3);
+                    const temRef = info.nomeLower.includes(ref) || info.codDigits === ref;
+                    if (temMedida && temRef) return true;
+                }
+            }
+
+            if (codDigits.length >= 8) {
+                for (const info of portfolioInfo.produtosInfo) {
+                    if (info.nomeDigitos.includes(codDigits)) return true;
+                }
+            }
+
+            return false;
         }
 
         function verificarSessaoRevendedor() {
@@ -518,7 +610,7 @@
                 itens = itens.filter(p => itemCombinaComMedidas(p, medidasBuscadas));
             }
 
-            countEl.textContent = `${itens.length} modelo(s) encontrado(s)` +
+            countEl.textContent = `${itens.length} modelo(s) disponível(is)` +
                 (medidasBuscadas.length > 0 ? ` · Filtro de medida: ${medidasBuscadas.join(' x ')}` : '');
 
             if (itens.length === 0) {
@@ -595,8 +687,11 @@
 
                 if (error) throw error;
 
-                OUTROS_FORMATOS_DATA = (data || [])
-                    .filter(p => normalizarTexto(p.categoria) === 'outros formatos')
+                const listaAtivos = data || [];
+                const portfolioInfo = construirAssinaturasPortfolio(listaAtivos);
+
+                OUTROS_FORMATOS_DATA = listaAtivos
+                    .filter(p => isCategoriaOutrosFormatos(p.categoria) && !isOutrosFormatosDuplicado(p, portfolioInfo))
                     .sort((a, b) => (a.nome || '').localeCompare(b.nome || ''))
                     .map(mapearProdutoBanco);
 
