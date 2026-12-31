@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="google" content="notranslate">
+    <meta name="description" content="MC Embalagens BH - Setor de Personalizados chegando em Fevereiro de 2027! Caixas, sacolas, rótulos, etiquetas, delivery, corporativos e uniformes.">
+
+    <title>Personalizados — Lançamento Fevereiro 2027 | MC Embalagens BH</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMWEzYTVjIi8+PHRleHQgeD0iNTAiIHk9IjUwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1MCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj5NQzwvdGV4dD48L3N2Zz4=">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a3a5c;
+            --primary-dark: #0d1b2a;
+            --primary-light: #2a5a8c;
+            --accent: #f39c12;
+            --accent-dark: #d97706;
+            --teal: #0f766e;
+            --teal-light: #14b8a6;
+            --success: #16a34a;
+            --whatsapp: #25D366;
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border: #e5e7eb;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --shadow-sm: 0 2px 8px rgba(13, 27, 42, 0.06);
+            --shadow-md: 0 8px 24px rgba(13, 27, 42, 0.10);
+            --shadow-lg: 0 16px 40px rgba(13, 27, 42, 0.18);
+            --radius: 14px;
+            --transition: all 0.25s ease;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-dark);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--primary);
+            padding: 12px 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.14);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .logo a { display: flex; align-items: center; text-decoration: none; }
+        .logo img { height: 42px; width: auto; object-fit: contain; display: block; }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn-voltar-loja {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+        .btn-voltar-loja:hover { background: rgba(255,255,255,0.22); }
+        .btn-lista-vip-top {
+            background: var(--accent);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+        .btn-lista-vip-top:hover { filter: brightness(1.06); }
+
+        @media (max-width: 600px) {
+            .header { padding: 10px 12px; }
+            .logo img { height: 32px; }
+            .btn-voltar-loja, .btn-lista-vip-top { padding: 7px 10px; font-size: 12px; }
+        }
+
+        /* ===== HERO LANÇAMENTO 2027 ===== */
+        .hero-section {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 55%, #0f766e 100%);
+            color: #fff;
+            padding: 56px 20px 64px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .hero-section::before, .hero-section::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(243,156,18,0.18), transparent 70%);
+            pointer-events: none;
+        }
+        .hero-section::before { width: 420px; height: 420px; top: -160px; right: -100px; }
+        .hero-section::after { width: 320px; height: 320px; bottom: -140px; left: -80px; }
+
+        .hero-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .launch-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(243, 156, 18, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            color: #fde68a;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 18px;
+        }
+        .hero-inner h1 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.4px;
+        }
+        .hero-inner h1 span { color: #fbbf24; }
+        .hero-inner p.hero-sub {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.9);
+            max-width: 680px;
+            margin: 0 auto 24px;
+        }
+        .aviso-inicio-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 13.5px;
+            color: #f8fafc;
+            margin-bottom: 26px;
+            text-align: left;
+            max-width: 650px;
+        }
+        .aviso-inicio-box i { color: #fbbf24; font-size: 18px; flex-shrink: 0; }
+
+        .hero-cta-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-hero-whats {
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-hero-whats:hover { transform: translateY(-2px); filter: brightness(1.04); }
+        .btn-hero-sec {
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .btn-hero-sec:hover { background: rgba(255,255,255,0.22); }
+
+        @media (max-width: 768px) {
+            .hero-section { padding: 38px 14px 46px; }
+            .hero-inner h1 { font-size: 25px; }
+            .hero-inner p.hero-sub { font-size: 14px; }
+            .aviso-inicio-box { font-size: 12.5px; padding: 10px 12px; }
+            .btn-hero-whats, .btn-hero-sec { width: 100%; justify-content: center; font-size: 14.5px; padding: 13px 16px; }
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .main-container {
+            max-width: 1160px;
+            margin: -26px auto 40px;
+            padding: 0 18px;
+            position: relative;
+            z-index: 5;
+        }
+        @media (max-width: 768px) {
+            .main-container { margin-top: -18px; padding: 0 12px; }
+        }
+
+        /* ===== STATUS / LINHA DO TEMPO ===== */
+        .timeline-bar {
+            background: #fff;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            padding: 18px 22px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 34px;
+        }
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .timeline-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .timeline-icon.prep { background: #fffbeb; color: #d97706; }
+        .timeline-icon.vip { background: #ecfdf5; color: #16a34a; }
+        .timeline-icon.launch { background: #eff6ff; color: #1a3a5c; }
+        .timeline-step strong { display: block; font-size: 14px; color: var(--primary-dark); }
+        .timeline-step span { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+        @media (max-width: 768px) {
+            .timeline-bar { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
+        }
+
+        /* ===== SEÇÃO LINHA DE PERSONALIZADOS ===== */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .section-heading .tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .section-heading h2 {
+            font-size: 25px;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+        .section-heading p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 38px;
+        }
+        @media (max-width: 960px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; gap: 12px; } }
+
+        .feature-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 22px 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+        .feature-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .feature-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1a3a5c, #2a5a8c);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .feature-card.teal .feature-icon { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+        .feature-card.amber .feature-icon { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .feature-badge {
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid #fde68a;
+        }
+        .feature-card h3 {
+            font-size: 17px;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .feature-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ===== CAIXA DE CONTATO / LISTA VIP WHATSAPP ===== */
+        .vip-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 1.05fr 1.15fr;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 36px;
+        }
+        @media (max-width: 860px) {
+            .vip-card { grid-template-columns: 1fr; padding: 22px 16px; gap: 20px; }
+        }
+        .vip-info h2 {
+            font-size: 24px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            line-height: 1.25;
+        }
+        .vip-info p {
+            font-size: 14.5px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .vip-benefits {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .vip-benefits li {
+            font-size: 13.5px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 600;
+        }
+        .vip-benefits li i { color: var(--success); font-size: 15px; }
+
+        .vip-form-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+        .vip-form-box h3 {
+            font-size: 16.5px;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+        .vip-form-box .sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+        .form-group { margin-bottom: 12px; }
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 58, 92, 0.12);
+        }
+
+        .interesses-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 7px;
+        }
+        .interesses-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 15px;
+        }
+        .chip-interesse {
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            color: var(--primary-dark);
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+        .chip-interesse.active {
+            background: #dcfce7;
+            border-color: var(--success);
+            color: #166534;
+        }
+
+        .btn-enviar-vip {
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 10px;
+            font-size: 15.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.30);
+            transition: var(--transition);
+        }
+        .btn-enviar-vip:hover { transform: translateY(-1px); filter: brightness(0.96); }
+        .vip-nota {
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 9px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-mini {
+            background: var(--primary-dark);
+            color: #cbd5e1;
+            padding: 28px 20px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .footer-mini a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+        .footer-mini a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://cdn.awsli.com.br/1608/1608652/arquivos/logo-mc-2026-branca.webp" alt="MC Embalagens BH">
+                </a>
+            </div>
+            <div class="header-actions">
+                <a href="index.html" class="btn-voltar-loja">
+                    <i class="fas fa-arrow-left"></i> Voltar para a Loja
+                </a>
+                <a href="#lista-vip" class="btn-lista-vip-top">
+                    <i class="fab fa-whatsapp"></i> Receber Catálogo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-inner">
+            <div class="launch-pill">
+                <i class="fas fa-calendar-alt"></i> Lançamento Oficial: Fevereiro de 2027
+            </div>
+            <h1>
+                Em breve: sua marca em <span>cada detalhe</span> com nossos Personalizados!
+            </h1>
+            <p class="hero-sub">
+                Estamos preparando uma linha completa de embalagens e itens personalizados sob medida para destacar o seu negócio. Aguarde as novidades que chegam em <strong>2027</strong>!
+            </p>
+
+            <div class="aviso-inicio-box">
+                <i class="fas fa-industry"></i>
+                <div>
+                    <strong>Aviso de Pré-Lançamento:</strong> Ainda <strong>não iniciamos a produção</strong> de personalizados. Nosso novo setor será inaugurado a partir de <strong>Fevereiro de 2027</strong>. Deixe seu contato abaixo para receber o catálogo em primeira mão!
+                </div>
+            </div>
+
+            <div class="hero-cta-row">
+                <button type="button" class="btn-hero-whats" onclick="enviarWhatsAppCatalogo(true)">
+                    <i class="fab fa-whatsapp"></i> Quero Receber o Catálogo no Lançamento
+                </button>
+                <a href="#novidades" class="btn-hero-sec">
+                    <i class="fas fa-box-open"></i> Ver o que vem por aí
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container">
+
+        <div class="timeline-bar">
+            <div class="timeline-step">
+                <div class="timeline-icon prep"><i class="fas fa-cogs"></i></div>
+                <div>
+                    <strong>Estruturação em Andamento</strong>
+                    <span>Preparando maquinário e acabamentos de alta qualidade.</span>
+                </div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-icon vip"><i class="fab fa-whatsapp"></i></div>
+                <div>
+                    <strong>Lista VIP de Catálogo</strong>
+                    <span>Cadastre seu interesse agora e receba tudo assim que lançar.</span>
+                </div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-icon launch"><i class="fas fa-rocket"></i></div>
+                <div>
+                    <strong>Início em Fevereiro/2027</strong>
+                    <span>Abertura oficial dos pedidos personalizados para todo o Brasil.</span>
+                </div>
+            </div>
+        </div>
+
+        <section id="novidades">
+            <div class="section-heading">
+                <span class="tag">Novidades 2027</span>
+                <h2>O que teremos a partir de Fevereiro de 2027</h2>
+                <p>Soluções completas de personalização para lojas, confeitarias, restaurantes, e-commerce e empresas.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card-top">
+                        <div class="feature-icon"><i class="fas fa-box"></i></div>
+                        <span class="feature-badge">Fev/2027</span>
+                    </div>
+                    <h3>Caixas Personalizadas</h3>
+                    <p>Caixas exclusivas com a identidade visual da sua marca, diversos formatos, tamanhos e acabamentos profissionais.</p>
+                </div>
+
+                <div class="feature-card teal">
+                    <div class="feature-card-top">
+                        <div class="feature-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <span class="feature-badge">Fev/2027</span>
+                    </div>
+                    <h3>Sacolas Personalizadas</h3>
+                    <p>Sacolas personalizadas de todos os tipos — papel kraft, duplex, alça torcida, fita e opções reforçadas para sua loja.</p>
+                </div>
+
+                <div class="feature-card amber">
+                    <div class="feature-card-top">
+                        <div class="feature-icon"><i class="fas fa-building"></i></div>
+                        <span class="feature-badge">Fev/2027</span>
+                    </div>
+                    <h3>Empresas e Corporativos</h3>
+                    <p>Projetos personalizados para empresas, kits corporativos, ações promocionais, eventos e brindes institucionais.</p>
+                </div>
+
+                <div class="feature-card teal">
+                    <div class="feature-card-top">
+                        <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                        <span class="feature-badge">Fev/2027</span>
+                    </div>
+                    <h3>Rótulos e Etiquetas</h3>
+                    <p>Rótulos adesivos, lacres de segurança, etiquetas personalizadas e tags para valorizar seus produtos e embalagens.</p>
+                </div>
+
+                <div class="feature-card amber">
+                    <div class="feature-card-top">
+                        <div class="feature-icon"><i class="fas fa-motorcycle"></i></div>
+                        <span class="feature-badge">Fev/2027</span>
+                    </div>
+                    <h3>Linha Delivery</h3>
+                    <p>Embalagens para delivery personalizadas: caixas, sacolas, selos e itens práticos para restaurantes, docerias e lanchonetes.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-top">
+                        <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
+                        <span class="feature-badge">Fev/2027</span>
+                    </div>
+                    <h3>Uniformes Personalizados</h3>
+                    <p>Camisetas, aventais e uniformes com a logo da sua empresa para padronizar e fortalecer a imagem da sua equipe.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="lista-vip" class="vip-card">
+            <div class="vip-info">
+                <h2>Receba o Catálogo Oficial assim que inaugurarmos!</h2>
+                <p>
+                    Como ainda não estamos produzindo personalizados (início em <strong>Fevereiro de 2027</strong>), estamos reunindo os interessados no nosso WhatsApp para enviar o catálogo completo, tabelas e condições especiais de lançamento em primeira mão.
+                </p>
+                <ul class="vip-benefits">
+                    <li><i class="fas fa-check-circle"></i> Aviso prioritário na inauguração de Fevereiro/2027</li>
+                    <li><i class="fas fa-check-circle"></i> Recebimento do catálogo completo com valores e tiragens</li>
+                    <li><i class="fas fa-check-circle"></i> Mensagem pronta direto no seu WhatsApp em 1 clique</li>
+                </ul>
+            </div>
+
+            <div class="vip-form-box">
+                <h3><i class="fab fa-whatsapp" style="color:var(--whatsapp);"></i> Enviar meu contato para a Lista VIP</h3>
+                <p class="sub">Preencha se desejar (opcional) e clique no botão verde — o texto já vai prontinho para você só enviar!</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vipNome">Seu Nome</label>
+                        <input type="text" id="vipNome" placeholder="Ex: Maria Silva">
+                    </div>
+                    <div class="form-group">
+                        <label for="vipEmpresa">Sua Empresa / Loja</label>
+                        <input type="text" id="vipEmpresa" placeholder="Ex: Doceria Sabor BH">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vipTelefone">Seu WhatsApp para receber o catálogo</label>
+                    <input type="tel" id="vipTelefone" placeholder="Ex: (31) 99999-9999" oninput="this.value=this.value.replace(/[^0-9()\-\s]/g,'')">
+                </div>
+
+                <span class="interesses-label">O que você pretende personalizar? (clique para marcar)</span>
+                <div class="interesses-chips" id="interessesChips">
+                    <span class="chip-interesse" onclick="toggleChip(this)">Caixas Personalizadas</span>
+                    <span class="chip-interesse" onclick="toggleChip(this)">Sacolas Personalizadas</span>
+                    <span class="chip-interesse" onclick="toggleChip(this)">Corporativo / Empresas</span>
+                    <span class="chip-interesse" onclick="toggleChip(this)">Rótulos e Etiquetas</span>
+                    <span class="chip-interesse" onclick="toggleChip(this)">Delivery</span>
+                    <span class="chip-interesse" onclick="toggleChip(this)">Uniformes</span>
+                </div>
+
+                <button type="button" class="btn-enviar-vip" onclick="enviarWhatsAppCatalogo(false)">
+                    <i class="fab fa-whatsapp" style="font-size:20px;"></i>
+                    Enviar no WhatsApp e Receber Catálogo
+                </button>
+                <div class="vip-nota">
+                    Ao clicar, você será direcionado ao WhatsApp com toda a mensagem preenchida — basta clicar em <strong>Enviar</strong>.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-mini">
+        <div>
+            <strong>MC Embalagens BH</strong> · CNPJ: 10.648.303/0001-79<br>
+            Praça Santuário São Geraldo, 46-B — São Geraldo, Belo Horizonte - MG · CEP: 31050-650
+        </div>
+        <div style="margin-top:8px;">
+            <a href="index.html">Voltar para a Loja Principal</a> ·
+            <a href="outrosformatos.html">Catálogo Outros Formatos</a> ·
+            <a href="https://wa.me/5531984834383" target="_blank">WhatsApp (31) 98483-4383</a>
+        </div>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = '5531984834383';
+
+        function toggleChip(el) {
+            el.classList.toggle('active');
+        }
+
+        function enviarWhatsAppCatalogo(modoRapido) {
+            const nome = (document.getElementById('vipNome')?.value || '').trim();
+            const empresa = (document.getElementById('vipEmpresa')?.value || '').trim();
+            const telefone = (document.getElementById('vipTelefone')?.value || '').trim();
+            const selecionados = Array.from(document.querySelectorAll('#interessesChips .chip-interesse.active'))
+                .map(el => el.textContent.trim());
+
+            let mensagem = `Olá! Vi no site que o setor de *Personalizados da MC Embalagens BH* será inaugurado a partir de *Fevereiro de 2027*!\n\n` +
+                `Gostaria de deixar meu contato para *receber o catálogo e as novidades* assim que o setor de personalizados for lançado.`;
+
+            if (!modoRapido && (nome || empresa || telefone || selecionados.length > 0)) {
+                mensagem += `\n`;
+                if (nome) mensagem += `\n👤 *Nome:* ${nome}`;
+                if (empresa) mensagem += `\n🏢 *Empresa:* ${empresa}`;
+                if (telefone) mensagem += `\n📱 *WhatsApp:* ${telefone}`;
+                if (selecionados.length > 0) mensagem += `\n✨ *Interesse em:* ${selecionados.join(', ')}`;
+            }
+
+            mensagem += `\n\nAguardo o lançamento em 2027. Obrigado!`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
