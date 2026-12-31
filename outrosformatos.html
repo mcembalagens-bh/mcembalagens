@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="google" content="notranslate">
+    <meta name="description" content="MC Embalagens BH - Catálogo Outros Formatos. Consulta rápida de códigos, tamanhos, pedido mínimo e preços.">
+
+    <title>Catálogo Outros Formatos — MC Embalagens BH</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMWEzYTVjIi8+PHRleHQgeD0iNTAiIHk9IjUwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1MCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj5NQzwvdGV4dD48L3N2Zz4=">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = 'https://ddtiraoxbxexstozncwj.supabase.co';
+        const supabaseKey = 'sb_publishable_JJBVWA5QR9N9WZTJ_PROcA_PaioDgKR';
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a3a5c;
+            --primary-dark: #0d1b2a;
+            --primary-light: #2a5a8c;
+            --accent: #f39c12;
+            --success: #16a34a;
+            --whatsapp: #25D366;
+            --bg-page: #f4f6f9;
+            --border: #e5e7eb;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --shadow-sm: 0 2px 6px rgba(13, 27, 42, 0.06);
+            --shadow-md: 0 6px 18px rgba(13, 27, 42, 0.09);
+            --radius: 12px;
+            --transition: all 0.25s ease;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--primary);
+            padding: 12px 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.14);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .logo a { display: flex; align-items: center; text-decoration: none; }
+        .logo img { height: 42px; width: auto; object-fit: contain; display: block; }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn-voltar-loja {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+        .btn-voltar-loja:hover { background: rgba(255,255,255,0.22); }
+        .btn-whats-header {
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-whats-header:hover { filter: brightness(0.95); }
+
+        @media (max-width: 600px) {
+            .header { padding: 10px 12px; }
+            .logo img { height: 32px; }
+            .btn-voltar-loja, .btn-whats-header { padding: 7px 10px; font-size: 12px; }
+        }
+
+        /* ===== CONTEÚDO ===== */
+        .container {
+            max-width: 1240px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+        @media (max-width: 768px) {
+            .container { margin: 12px auto; padding: 0 10px; }
+        }
+
+        .page-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+        }
+        @media (max-width: 768px) {
+            .page-card { padding: 14px 12px; border-radius: 12px; }
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .page-header h1 {
+            color: var(--primary-dark);
+            font-size: 21px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+        .badge-revenda {
+            display: none;
+            background: #ecfdf5;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            align-items: center;
+            gap: 6px;
+        }
+        .badge-revenda.show { display: inline-flex; }
+
+        /* ===== FILTROS ===== */
+        .of-filtros {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .of-filtros input {
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13.5px;
+            background: #fff;
+        }
+        .of-filtros input:focus { outline: none; border-color: var(--primary); }
+        #ofBuscaInput { flex: 1.5; min-width: 210px; }
+        #ofBuscaTamanho { flex: 1; min-width: 190px; border-color: #93c5fd; background: #eff6ff; font-weight: 600; }
+        .btn-of-limpar {
+            background: #e2e8f0;
+            color: #334155;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-of-limpar:hover { background: #cbd5e1; }
+
+        .of-count {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* ===== TABELA ESTILO EXCEL ===== */
+        .of-table-wrap {
+            max-height: 70vh;
+            overflow: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .of-table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 12.5px; }
+        .of-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--primary);
+            color: #fff;
+            padding: 10px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            border-right: 1px solid rgba(255,255,255,0.14);
+            white-space: nowrap;
+        }
+        .of-table thead th:last-child { border-right: none; }
+        .of-table tbody td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #f1f5f9;
+            vertical-align: middle;
+            color: var(--text-dark);
+        }
+        .of-table tbody td:last-child { border-right: none; }
+        .of-table tbody tr:nth-child(even) { background: #f8fafc; }
+        .of-table tbody tr:hover { background: #eff6ff; }
+
+        .of-cod-cell {
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--primary-dark);
+            background: #f1f5f9;
+            padding: 3px 7px;
+            border-radius: 4px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .of-nome-main { font-weight: 700; color: var(--primary-dark); font-size: 13px; line-height: 1.3; }
+        .of-desc-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+        .of-tam-cell {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            font-weight: 700;
+            font-size: 11.5px;
+            padding: 2px 8px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+        .of-min-cell {
+            display: inline-block;
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            font-weight: 700;
+            font-size: 11.5px;
+            padding: 2px 8px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+        .of-precos-list { display: flex; flex-wrap: wrap; gap: 4px; }
+        .of-preco-chip {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 3px 7px;
+            font-size: 11.5px;
+            white-space: nowrap;
+        }
+        .of-preco-chip strong { color: var(--primary); }
+        .of-preco-chip small { color: var(--text-muted); font-size: 10px; margin-left: 2px; }
+        .of-obs-cell { font-size: 11.5px; color: #475569; max-width: 210px; line-height: 1.35; }
+        .btn-encomendar-whats {
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+        .btn-encomendar-whats:hover { filter: brightness(0.95); }
+
+        .loading-box {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-muted);
+        }
+        .spinner {
+            width: 38px; height: 38px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 12px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://cdn.awsli.com.br/1608/1608652/arquivos/logo-mc-2026-branca.webp" alt="MC Embalagens BH">
+                </a>
+            </div>
+            <div class="header-actions">
+                <a href="index.html" class="btn-voltar-loja">
+                    <i class="fas fa-arrow-left"></i> Voltar para a Loja
+                </a>
+                <a href="https://wa.me/5531984834383?text=Ol%C3%A1!%20Gostaria%20de%20informações%20sobre%20o%20cat%C3%A1logo%20Outros%20Formatos." target="_blank" class="btn-whats-header">
+                    <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-card">
+            <div class="page-header">
+                <div>
+                    <h1><i class="fas fa-table" style="color:var(--primary);"></i> Catálogo — Outros Formatos</h1>
+                    <p>Consulta rápida de códigos, tamanhos, pedido mínimo e preços. Para encomendar, clique no botão do WhatsApp.</p>
+                </div>
+                <span class="badge-revenda" id="badgeRevenda"><i class="fas fa-crown"></i> Preços com 10% OFF (Revendedor)</span>
+            </div>
+
+            <div class="of-filtros">
+                <input type="search" id="ofBuscaInput" autocomplete="off"
+                       placeholder="🔎 Buscar por nome, código, descrição ou observação..."
+                       oninput="renderizarCatalogoOutrosFormatos()">
+                <input type="search" id="ofBuscaTamanho" autocomplete="off"
+                       placeholder="📐 Medida (ex: 15 ou 15x20)"
+                       oninput="renderizarCatalogoOutrosFormatos()">
+                <button type="button" class="btn-of-limpar" onclick="limparFiltrosOutrosFormatos()">
+                    <i class="fas fa-eraser"></i> Limpar
+                </button>
+            </div>
+
+            <div class="of-count" id="ofCountLabel">Carregando catálogo...</div>
+
+            <div class="of-table-wrap" id="ofListaProdutos">
+                <div class="loading-box">
+                    <div class="spinner"></div>
+                    <p>Carregando modelos de Outros Formatos...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const WHATSAPP_NUMBER = '5531984834383';
+        const DESCONTO_REVENDEDOR = 0.10;
+        let OUTROS_FORMATOS_DATA = [];
+        let isRevendedorLogado = false;
+
+        function normalizarTexto(t) {
+            return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        }
+
+        function verificarSessaoRevendedor() {
+            try {
+                const sessao = localStorage.getItem('usuarioLogadoRevenda');
+                if (sessao) {
+                    const user = JSON.parse(sessao);
+                    isRevendedorLogado = !!(user && user.isRevendedor);
+                }
+            } catch (e) {
+                isRevendedorLogado = false;
+            }
+            const badge = document.getElementById('badgeRevenda');
+            if (badge) badge.classList.toggle('show', isRevendedorLogado);
+        }
+
+        function mapearProdutoBanco(p) {
+            const qtyList = p.quantidades
+                ? String(p.quantidades).split(',').map(q => parseInt(q.trim())).filter(q => !isNaN(q) && q > 0)
+                : [];
+            const precoMap = {};
+            if (p.preco_venda) {
+                String(p.preco_venda).split(';').forEach(item => {
+                    const parts = item.trim().split(':');
+                    if (parts.length === 2) precoMap[parseInt(parts[0])] = parseFloat(parts[1]) || 0;
+                });
+            }
+            const pesoMap = {}, dimsMap = {};
+            const pesoUnitario = p.peso_unitario ? (parseFloat(p.peso_unitario) || 0) : 0;
+            if (p.pesos_medidas && String(p.pesos_medidas).trim() !== '') {
+                String(p.pesos_medidas).split(';').forEach(item => {
+                    const parts = item.trim().split(':');
+                    if (parts.length === 2) {
+                        const qtd = parseInt(parts[0]);
+                        const dados = parts[1] || '';
+                        const pesoDims = dados.split('-');
+                        if (pesoDims.length === 2) {
+                            pesoMap[qtd] = pesoDims[0] || '';
+                            dimsMap[qtd] = pesoDims[1] || '';
+                        } else {
+                            pesoMap[qtd] = dados;
+                            dimsMap[qtd] = '';
+                        }
+                    }
+                });
+            }
+            const quantities = qtyList.map(qty => {
+                let weight = pesoMap[qty] || '';
+                if (!weight && pesoUnitario > 0) weight = (pesoUnitario * qty).toFixed(3) + 'kg';
+                return { qty, price: precoMap[qty] || 0, weight, dimensions: dimsMap[qty] || '' };
+            });
+
+            return {
+                id: parseInt(p.id) || 0,
+                categoryName: p.categoria || '',
+                name: p.nome || 'Produto',
+                description: p.descricao || '',
+                quantities,
+                codigo: p.codigo_produto || '',
+                pedidoMinimo: p.pedido_minimo || (qtyList.length > 0 ? String(Math.min(...qtyList)) : ''),
+                tamanhos: p.tamanhos || '',
+                observacoes: p.observacoes || ''
+            };
+        }
+
+        function extrairMedidasNumericas(texto) {
+            if (!texto) return [];
+            const matches = String(texto).replace(/,/g, '.').match(/\d+(?:\.\d+)?/g);
+            return matches ? matches.map(n => parseFloat(n)).filter(n => !isNaN(n)) : [];
+        }
+
+        function todasMedidasPresentes(medidasItem, medidasBuscadas) {
+            if (medidasBuscadas.length === 0) return true;
+            if (medidasItem.length === 0) return false;
+            const disponiveis = [...medidasItem];
+            for (const alvo of medidasBuscadas) {
+                const idx = disponiveis.indexOf(alvo);
+                if (idx === -1) return false;
+                disponiveis.splice(idx, 1);
+            }
+            return true;
+        }
+
+        function itemCombinaComMedidas(p, medidasBuscadas) {
+            if (medidasBuscadas.length === 0) return true;
+            const fontesMedidas = [];
+            if (p.tamanhos) fontesMedidas.push(p.tamanhos);
+            p.quantities.forEach(q => { if (q.dimensions) fontesMedidas.push(q.dimensions); });
+            if (fontesMedidas.length === 0 && p.name) fontesMedidas.push(p.name);
+
+            return fontesMedidas.some(fonte => {
+                const medidasItem = extrairMedidasNumericas(fonte);
+                return todasMedidasPresentes(medidasItem, medidasBuscadas);
+            });
+        }
+
+        function limparFiltrosOutrosFormatos() {
+            document.getElementById('ofBuscaInput').value = '';
+            document.getElementById('ofBuscaTamanho').value = '';
+            renderizarCatalogoOutrosFormatos();
+        }
+
+        function encomendarWhatsApp(nome, codigo, tamanho) {
+            const texto = `Olá! Tenho interesse no modelo do Catálogo Outros Formatos:\n\n` +
+                `📦 *Produto:* ${nome}\n` +
+                `🏷️ *Código:* ${codigo || '---'}\n` +
+                `📐 *Tamanho:* ${tamanho || '---'}\n\n` +
+                `Gostaria de fazer uma encomenda / orçamento.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`, '_blank');
+        }
+
+        function renderizarCatalogoOutrosFormatos() {
+            const listaEl = document.getElementById('ofListaProdutos');
+            const countEl = document.getElementById('ofCountLabel');
+            if (!listaEl) return;
+
+            const termo = (document.getElementById('ofBuscaInput')?.value || '').trim().toLowerCase();
+            const termoTamanho = (document.getElementById('ofBuscaTamanho')?.value || '').trim();
+            const medidasBuscadas = extrairMedidasNumericas(termoTamanho);
+
+            let itens = [...OUTROS_FORMATOS_DATA];
+
+            if (termo) {
+                itens = itens.filter(p =>
+                    p.name.toLowerCase().includes(termo) ||
+                    p.description.toLowerCase().includes(termo) ||
+                    (p.codigo && p.codigo.toLowerCase().includes(termo)) ||
+                    (p.tamanhos && p.tamanhos.toLowerCase().includes(termo)) ||
+                    (p.observacoes && p.observacoes.toLowerCase().includes(termo))
+                );
+            }
+
+            if (medidasBuscadas.length > 0) {
+                itens = itens.filter(p => itemCombinaComMedidas(p, medidasBuscadas));
+            }
+
+            countEl.textContent = `${itens.length} modelo(s) encontrado(s)` +
+                (medidasBuscadas.length > 0 ? ` · Filtro de medida: ${medidasBuscadas.join(' x ')}` : '');
+
+            if (itens.length === 0) {
+                listaEl.innerHTML = `<div class="loading-box">
+                    <i class="fas fa-search" style="font-size:28px;color:#cbd5e1;margin-bottom:8px;display:block;"></i>
+                    Nenhum modelo encontrado para esse filtro.
+                </div>`;
+                return;
+            }
+
+            const linhasHtml = itens.map(p => {
+                const medidasExtra = p.tamanhos || p.quantities.map(q => q.dimensions).filter(Boolean).join(' · ') || '—';
+                const pedidoMinTxt = p.pedidoMinimo
+                    ? (/\d/.test(p.pedidoMinimo) && !/[a-zA-Z]/.test(p.pedidoMinimo) ? `${p.pedidoMinimo} un` : p.pedidoMinimo)
+                    : (p.quantities[0] ? `${p.quantities[0].qty} un` : '—');
+
+                const precosHtml = p.quantities.length > 0
+                    ? `<div class="of-precos-list">` + p.quantities.map(q => {
+                        const precoTotalPacote = isRevendedorLogado ? (q.price * (1 - DESCONTO_REVENDEDOR)) : q.price;
+                        const unitario = q.qty > 0 ? (precoTotalPacote / q.qty) : 0;
+                        return `<span class="of-preco-chip" title="R$ ${unitario.toFixed(2)} por unidade">
+                            <strong>${q.qty} un:</strong> R$ ${precoTotalPacote.toFixed(2)}
+                            ${q.qty > 1 ? `<small>(R$ ${unitario.toFixed(2)}/un)</small>` : ''}
+                        </span>`;
+                    }).join('') + `</div>`
+                    : `<span style="font-size:11.5px;color:var(--text-muted);">Sob consulta</span>`;
+
+                const nomeEsc = p.name.replace(/'/g, "\\'");
+                const codEsc = (p.codigo || '').replace(/'/g, "\\'");
+                const tamEsc = medidasExtra.replace(/'/g, "\\'");
+
+                return `<tr>
+                    <td><span class="of-cod-cell">${p.codigo || '---'}</span></td>
+                    <td>
+                        <div class="of-nome-main">${p.name}</div>
+                        ${p.description ? `<div class="of-desc-sub">${p.description}</div>` : ''}
+                    </td>
+                    <td><span class="of-tam-cell">${medidasExtra}</span></td>
+                    <td><span class="of-min-cell">${pedidoMinTxt}</span></td>
+                    <td>${precosHtml}</td>
+                    <td><div class="of-obs-cell">${p.observacoes || '—'}</div></td>
+                    <td>
+                        <button type="button" class="btn-encomendar-whats" onclick="encomendarWhatsApp('${nomeEsc}','${codEsc}','${tamEsc}')">
+                            <i class="fab fa-whatsapp"></i> Encomendar
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            listaEl.innerHTML = `<table class="of-table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Produto / Descrição</th>
+                        <th>Tamanho</th>
+                        <th>Ped. Mín.</th>
+                        <th>Preços${isRevendedorLogado ? ' (Revenda)' : ''}</th>
+                        <th>Observações</th>
+                        <th>Pedido</th>
+                    </tr>
+                </thead>
+                <tbody>${linhasHtml}</tbody>
+            </table>`;
+        }
+
+        async function carregarOutrosFormatos() {
+            const listaEl = document.getElementById('ofListaProdutos');
+            const countEl = document.getElementById('ofCountLabel');
+            try {
+                const { data, error } = await supabaseClient
+                    .from('produtos')
+                    .select('*')
+                    .eq('produto_ativado', 'SIM');
+
+                if (error) throw error;
+
+                OUTROS_FORMATOS_DATA = (data || [])
+                    .filter(p => normalizarTexto(p.categoria) === 'outros formatos')
+                    .sort((a, b) => (a.nome || '').localeCompare(b.nome || ''))
+                    .map(mapearProdutoBanco);
+
+                renderizarCatalogoOutrosFormatos();
+            } catch (e) {
+                countEl.textContent = 'Erro ao carregar';
+                listaEl.innerHTML = `<div class="loading-box" style="color:#dc2626;">
+                    <i class="fas fa-exclamation-triangle" style="font-size:28px;margin-bottom:8px;display:block;"></i>
+                    Não foi possível carregar o catálogo agora. Tente recarregar a página ou fale conosco pelo WhatsApp.
+                </div>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarSessaoRevendedor();
+            carregarOutrosFormatos();
+        });
+    </script>
+</body>
+</html>
